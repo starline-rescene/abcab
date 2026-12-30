@@ -1,0 +1,1815 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data: blob:; connect-src 'self'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>STARLINE · 4-1 거제 야호!</title>
+<!-- PixelFX 0.3.1 · patch-gg/pixelfx
+MIT License
+
+Copyright (c) 2026 Patch
+Copyright (c) 2026 Hugo Duprez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}body{background:#080a20;margin:0;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden}main{visibility:hidden;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);position:relative;aspect-ratio:16/9}canvas{display:block;width:100%;height:100%}button{padding:0;position:absolute;border:0;background:transparent;cursor:pointer;bottom:0;height:16%}button:focus-visible{outline:3px solid white;outline-offset:-3px}#pause{top:2%;right:6%;width:5.4%;height:9%}#pause{right:1%}#restart{inset:0;width:100%;height:100%}
+#boot{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 100%,#333b85,transparent 72%),#0a102e;color:#fff9ee;font:600 16px/1.65 system-ui;word-break:keep-all}
+#boot b{font:italic 900 clamp(32px,9vw,64px) Arial,sans-serif;color:#ffe49c;letter-spacing:-.05em}
+#statusText{margin:16px auto;max-width:32em;white-space:pre-line}
+#rotate{display:none}
+@media(orientation:portrait){#rotate{display:block;position:absolute;top:calc(50% + 31vw);width:100%;text-align:center;font:14px system-ui;color:#cbd3f6;pointer-events:none}}
+main{container-type:inline-size}
+#exitBox{box-sizing:border-box;width:min(88vw,470px);background:linear-gradient(135deg,#1f2652,#0d122e);color:#f3f5ff;border:1px solid #878fd1;border-radius:23px;padding:clamp(18px,4vh,32px);font:500 15px/1.6 system-ui;box-shadow:0 12px 75px #03061fa8;word-break:keep-all}
+#exitBox::backdrop{background:#020621ac}#exitBox b{font:900 italic 14px Arial;color:#ffe590;letter-spacing:2px}
+#exitBox h2{margin:.32em 0 .4em;font-size:clamp(19px,4.7vh,28px)}
+#exitBox p{color:#c8d1f4;min-height:2.8em;margin:0 0 1.3em}
+#exitBox div{display:flex;gap:12px}#exitBox button{position:static;flex:1;height:48px;color:#ebeeff;border-radius:12px;background:#333f6f;font:750 16px system-ui}
+#exitBox #leave{background:#ffe392;color:#161936}#exitBox button:focus-visible{outline-offset:3px;outline:2px solid #a6f5ff}
+#startGate{inset:0;width:100%;height:100%;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1.2cqw;padding:0 0 6%;background:linear-gradient(180deg,#0b102400 23%,#0a0d2866 55%,#0a0d28f5 100%);color:#fff;font:700 1.55cqw system-ui}
+#startGate strong{display:flex;align-items:center;gap:1.3cqw;font-size:2.28cqw;border:1px solid #ffefb8;padding:1.25cqw 3.2cqw;border-radius:5cqw;background:linear-gradient(115deg,#fff3b7,#ffd584);color:#171735;box-shadow:0 0 4cqw #fbb87b50}
+#startGate strong:before{content:'▶';font-size:1.6cqw}
+#startGate span{color:#faf9ff;text-shadow:0 2px 6px #151130}
+</style></head>
+<body><aside id="boot" role="status"><b>✦ STARLINE</b><div id="statusText">파일 미리보기에서는 게임을 실행할 수 없어요.&#10;아이폰에서는 파일을 길게 눌러 공유한 뒤&#10;Local HTML Viewer 같은 앱으로 열어 주세요.&#10;&#10;맥에서는 Safari나 Chrome으로 열 수 있어요.</div></aside>
+<main><canvas width="1280" height="720" tabindex="0" aria-label="스타라인 4장 바다 가는 버스"></canvas><div id="rotate">가로로 돌리면 화면이 더 커져요.</div></main><script>const DATA={"art":{"air":"air.318cc1dbcf910e3e.webp","walk":"walk.f8c2731085b2a6e2.webp","sprint":"sprint.dbe5f2e8113e9f30.webp","props22":"props22.529e04c72ad20d0f.webp","gyaru":"gyaru.982166b4163c259c.webp","minami-fight":"minami-fight.ad016cf92c695656.webp","minami-swing":"minami-swing.718990ca17acb855.webp","cover":"geoje-cover.ab94fd47fe168378.webp","stride":"geoje-stride.f9f44deb893718aa.webp","combat":"geoje-combat.b11e3cb1cfad2373.webp","devices":"geoje-devices.4d21cc66b50e7d6a.webp","coast":"geoje-coast.de2b08e21deb8180.webp","team":"geoje-team.b0c6030cd350097b.webp","surf":"geoje-surf.e0be2557daa85945.webp","flash":"geoje-flash.f07ba271506635cf.webp","station":"geoje-station.6f5c2fa82f54e1c6.webp","punch":"geoje-punch.933bd9e87f50ccc0.webp","echo":"geoje-echo.4a6ac5fbc2d31638.webp","bell":"geoje-bell.a80088cec86c0f14.webp","pd":"cafe-a1.93f99698133e8d5b.webp","woni":"geoje-woni.a43398c15753ce46.webp","woni-talk":"geoje-woni-talk.5332285cab258265.webp","minami-clean":"geoje-minami-clean.0c01fc330e777a97.webp","aunt":"geoje-aunt.ad5037a01dbb24a1.webp","chicken":"geoje-chicken.5f112b3c39e23c67.webp","locals":"geoje-locals.0e5fa82881e15c0d.webp","stages":"geoje-stages.ed6770c4d6fb9978.webp","port-kit":"geoje-port-kit.56c46db3ec38ad48.webp","wave":"cafe-wave.5717399010dc7232.webp","hit-spark":"hit-spark.7db9ba73ea45104b.webp","crit-hit":"crit-hit.5051368e700c2524.webp","plasma-explosion":"plasma-explosion.19d03233d4a646da.webp","volley-wave":"volley-wave.fedfafdda83148c5.webp","volley-rise":"volley-rise.bf18e4ca7d1acfaf.webp","volley-flash":"volley-flash.03d5ef68a52ca25b.webp","garage":"garage.a94cbe8778463f80.webp"},"meta":{"hit-spark":{"id":"impacts/hit-spark","name":"Hit spark","fps":30,"loop":false,"frames":16,"frameSize":[136,80],"pivot":[44,64],"columns":4},"crit-hit":{"id":"impacts/crit-hit","name":"Critical hit","fps":30,"loop":false,"frames":28,"frameSize":[216,136],"pivot":[84,106],"columns":5},"plasma-explosion":{"id":"explosions/plasma-explosion","name":"Plasma explosion","fps":30,"loop":false,"frames":52,"frameSize":[224,200],"pivot":[112,100],"columns":7},"volley-wave":{"id":"explosions/plasma-explosion","name":"Plasma explosion","fps":30,"loop":false,"frames":52,"frameSize":[224,200],"pivot":[112,100],"columns":7},"volley-rise":{"id":"melee/uppercut","name":"Uppercut","fps":30,"loop":false,"frames":27,"frameSize":[132,128],"pivot":[48,110],"columns":6,"act":{"windup":0.42,"recovery":0.13,"onBody":false,"targets":[44],"hits":[{"t":0.076,"freeze":0.13,"shake":0.18,"amp":2,"push":-2.6}],"poses":[{"t":-0.42,"how":"smooth","pose":{"crouch":3,"fx":12,"fy":-25,"bx":9,"by":-27,"ffx":7,"fbx":-7,"lean":1}},{"t":-0.16,"how":"smooth","pose":{"crouch":7,"fx":8,"fy":-11,"bx":8,"by":-27,"ffx":10,"fbx":-9,"lean":3}},{"t":0,"how":"smooth","pose":{"crouch":8,"fx":8,"fy":-11,"bx":8,"by":-27,"ffx":10,"fbx":-9,"lean":3}},{"t":0.03,"how":"snap","pose":{"crouch":1,"fx":18,"fy":-27,"bx":-5,"by":-23,"ffx":9,"fbx":-7,"lean":4,"y":-4,"toeB":true,"ghost":1}},{"t":0.076,"how":"snap","pose":{"crouch":-1,"fx":12,"fy":-42,"bx":-6,"by":-21,"ffx":8,"fbx":-3,"lean":2,"x":1,"y":-11,"ffy":-8,"fby":-2,"toeB":true,"ghost":1}},{"t":0.3,"how":"smooth","pose":{"crouch":-1,"fx":12,"fy":-42,"bx":-6,"by":-21,"ffx":8,"fbx":-3,"lean":2,"x":1,"y":-13,"ffy":-8,"fby":-2,"toeB":true}},{"t":0.56,"how":"in","pose":{"crouch":2,"fx":13,"fy":-31,"bx":-6,"by":-21,"ffx":7,"fbx":-5,"lean":2,"x":1,"y":0,"ffy":-6,"fby":-5,"toeB":true}},{"t":0.6,"how":"snap","pose":{"crouch":7,"fx":12,"fy":-14,"bx":-6,"by":-16,"ffx":10,"fbx":-9,"lean":3,"y":0}},{"t":0.98,"how":"smooth","pose":{"crouch":3,"fx":12,"fy":-25,"bx":9,"by":-27,"ffx":7,"fbx":-7,"lean":1}}]}},"volley-flash":{"id":"impacts/crit-hit","name":"Critical hit","fps":30,"loop":false,"frames":28,"frameSize":[216,136],"pivot":[84,106],"columns":5}},"sounds":{"act04":"act04.850de0b0d73aebb1.mp3","river":"river.568990c0e4fdf471.mp3","puzzle":"puzzle.5caf931fdaf05a67.mp3","gate":"gate.26a170e4bd3a68ef.mp3","shop":"shop.b9714c3edda7f8a0.mp3","jab":"jab.39d99911e5acbf9d.wav","knee":"knee.e19666376ddba2dd.wav","turn":"turn.eb14befb666841b3.wav","drive":"drive.84f3b6727c978b35.wav","finish":"finish.1bfa6aaca627a9fe.wav","star":"star.9dcb25aa4edb389a.wav","snap":"snap.977df357281b5aaa.wav","dash":"dash.7c34ad9893bdc02a.wav","hurt":"hurt.e6c00a11daf5ef8e.wav","down":"down.12ea2262d0fbbb68.wav","land":"land.72ec57de01dc9bc0.wav","jump":"jump.a98d9e625aa5fd59.wav","latch":"latch.fde44b1b22b4ba1c.wav","cable":"cable.ae1d5e1b39409642.wav","clear":"clear.786b4df0061bd962.wav","pick":"pick.c227e48e1dfc8038.wav","shine":"shine.6bcd45b84cc4197a.wav","open":"open.166a5e0d7e24135f.wav","ok":"ok.2335951a78381683.wav","error":"error.234ba2457a9d3084.wav","shot":"shot.9ab400cc1e182d5e.wav","ramWarn":"ramWarn.57e2bfc046539dce.wav","barrier":"barrier.24684aa9bd522496.wav","droneDown":"droneDown.99727c0b569f85ed.wav","crash":"crash.a0b25dda5b124c54.wav","tap":"tap.b00ac6853500ec33.wav","panel":"panel.17247a0a0a2d81d5.wav","sweep":"sweep.4b106e41852d9291.wav","buy":"buy.4f539488b059dae1.wav","ampBreak":"ampBreak.75c58016ee097e6e.wav"},"geo":{"stride":[[53,40,179,363],[302,41,145,362],[552,41,149,362],[792,42,174,361],[1039,41,210,362],[1288,41,208,360],[1542,43,194,358],[38,481,170,362],[281,482,170,361],[492,481,206,360],[721,482,264,347],[997,482,244,357],[1258,482,214,358],[1535,481,182,362]],"combat":[[87,23,190,286],[403,24,279,285],[829,88,188,224],[1193,13,209,262],[58,346,198,237],[455,341,213,271],[745,350,324,257],[1171,342,259,280],[80,629,176,294],[399,665,236,280],[709,668,380,199],[1172,665,205,295]],"devices":[[52,50,334,323],[475,104,308,220],[873,93,318,252],[78,519,312,257],[506,442,206,334],[966,439,168,341],[28,900,361,266],[434,872,362,285],[899,833,267,383]],"port-kit":[[45,72,361,319],[451,94,334,285],[831,111,388,246],[62,457,328,336],[461,473,294,287],[856,452,319,337],[30,863,378,339],[444,883,325,288],[848,860,332,323]],"field":[[68,12,324,980],[454,10,233,982],[820,7,282,985],[1217,6,205,986]],"gyaru":[[59,6,250,316],[442,7,223,315],[828,7,220,315],[1209,6,261,282],[54,347,291,295],[440,348,226,315],[826,347,223,317],[1209,348,255,310],[74,684,191,333],[420,681,248,269],[779,684,349,251],[1183,768,280,244]],"minami-fight":[[78,21,248,300],[434,20,285,301],[850,87,228,234],[1225,9,209,291],[60,350,213,275],[470,349,233,300],[779,356,337,272],[1187,350,274,298],[81,683,190,274],[413,683,251,306],[746,700,374,218],[1233,673,159,339]],"minami-swing":[[350,97,805,694]],"punch":[[14,153,1215,993]],"aunt":[[36,16,1165,1223]]},"bosses":[{"art":"punch","name":"막차장","place":"회차장","level":"4-1","hint":"빈 승차판으로 집게를 유도하세요.","text":"집게 달린 승객은 두 자리입니다. 표 한 장 더!"},{"art":"bell","name":"땡종","place":"종탑","level":"4-2","hint":"종이 흔들리는 쪽의 추를 걷어차세요.","text":"졸업생이요? 그럼 종 치는 순서도 기억하겠네요."},{"art":"echo","name":"메아리호","place":"등대","level":"4-3","hint":"파도를 넘어 뱃고동 안의 별을 노리세요.","text":"마지막 야호 한 분, 벌써 승선하셨는데요?"}],"walkInfo":{"id":"woni-walk-right-01","frameCount":14,"keyframeIndices":[2,5,8,11],"anchorIndices":[0,2,5,8,11,13],"segmentInsertions":[1,2,2,2,1],"source":"baseline.png","previewBackground":"#FFFFFF","coordinateSpace":"screen right, x right y down, top left origin","activeLimb":"foreground right leg","activeShoulder":"foreground right shoulder","anchorLimb":"far left leg, alternating support","passiveAccessory":"lavender star at waistband","activeWeapon":null,"cell":[288,432],"grid":[7,2],"pivot":[144,405],"frameOrder":[0,1,2,3,4,5,6,7,8,9,10,11,12,13],"playback":{"cycleSeconds":1,"loop":[0,1,2,3,4,5,6,7,8,9,10,11,12],"rootX":[0,20,33,55,68,98,119,157,174,189,216,245,267,299],"left":"flipX","timing":"stage.js nearest offset per phase"},"art":"imagegen","method":"2dimg2motion","packing":"pack.cjs"},"lines":[{"scene":"거제 정류장","speaker":"PD님","mood":"neutral","text":"오늘은 원이 씨가 가이드죠?\n미나미 씨한테 준비물은 알려 줬어요?","kind":"각색","source":"W5","reason":"두 사람의 다른 차림을 촬영 질문으로 연다.","art":"pd","pose":0},{"scene":"거제 정류장","speaker":"원이","mood":"laugh","text":"알려 줬지예! 딱 하나만 챙겨 오라 캤어요.","kind":"각색","source":"W5","reason":"원이가 미나미의 차림을 부탁한 장면을 각색했다.","art":"woni","pose":0},{"scene":"거제 정류장","speaker":"미나미","mood":"shock","text":"갸루로 오라며!\n근데 언니는 왜 혼자 체육복이야?","kind":"각색","source":"W5","reason":"엇갈린 복장에 미나미가 반응한다.","art":"minami-clean","pose":0},{"scene":"거제 정류장","speaker":"원이","mood":"laugh","text":"내는 집에 왔는데 뭐 하러 꾸미노!\n미나미야, 저 버스만 타면 바로 바다데이.","kind":"각색","source":"G1","reason":"고향의 시내버스를 안내하며 출발한다.","art":"woni-talk","pose":2},{"scene":"포구 도착","speaker":"미나미","mood":"laugh","text":"언니, 나 소개는 언제 해 줘? 벌써 세 분이랑 인사했어.","kind":"각색","source":"G1","reason":"현지에서 먼저 알아보는 상황을 과장한다."},{"scene":"낚시 성공","speaker":"원이","mood":"shock","text":"어어, 잠깐만! 야 좀 봐라.\n내 표를 물고 안 놔준다 아이가!","kind":"각색","source":"G2","reason":"작은 게가 낚인 사건에 표를 연결한다."},{"scene":"치킨집 입구","speaker":"원이","mood":"laugh","text":"이모, 저 왔어예!\n그때 말씀드린 미나미가 야예!","kind":"각색","source":"G7","reason":"어머니의 지인이 운영하는 가게에 둘이 찾아가는 설정이다."},{"scene":"치킨집 식탁","speaker":"치킨집 이모","mood":"laugh","text":"미나미야, 닭다리 하나 더 묵어라.\n다음에 거제 또 올 거제~?","kind":"각색","source":"G7","reason":"보내 준 치킨과 첨부 사진의 인사말을 엮어 만든 대면 장면이다."},{"scene":"치킨집 식탁","speaker":"미나미","mood":"laugh","text":"이모, 저 아직 안 갔는데요!\n근데 이거 먹으러 또 올게요.","kind":"각색","source":"G7","reason":"미나미가 치킨으로 재방문을 약속하는 게임용 답이다."},{"scene":"보스 등장","speaker":"막차장","mood":"dry","text":"집게 달린 승객은 두 자리입니다. 표 한 장 더!","kind":"창작","beforeFight":true},{"scene":"버스 문","speaker":"미나미","mood":"laugh","text":"언니, 얘도 학교 가?","kind":"창작"}]};
+const host=parent.cafeHost;if(!host)location.replace('../');window.cafeReady=true;document.documentElement.dataset.controls=host.controlEdition;
+"use strict";
+const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),c=cv.getContext('2d'),art={};
+// Canvas and the transparent hit targets use the same 1280-wide control grid.
+const controlEdition=globalThis.document?.documentElement?.dataset?.controls||'auto';
+const thumbPad=controlEdition==='mobile'||controlEdition==='auto'&&globalThis.navigator?.maxTouchPoints>0;
+// Shared geometry for the canvas and the clipped DOM targets. Four adjacent
+// diamonds tile one large diamond. They meet at the same centre, without gutters.
+const padX=1080,padY=519,padR=94,diamond=(dx,dy)=>[padX+dx*padR,padY+dy*padR,2*padR,2*padR];
+const thumbGrid={
+ left:[164,551,298,298],
+ jump:diamond(-1,0),dash:diamond(0,-1),hook:diamond(0,1),hit:diamond(1,0)
+};
+// Localize at the point of use. Do not replace letters in story text, asset names or key codes.
+const inputLabel=(keyboard,touch)=>thumbPad?touch:keyboard;
+const hintCenter=thumbPad?608:569;
+const PI=Math.PI,cos=Math.cos,sin=Math.sin;
+function rect(x,y,w,h,col,r=0){c.fillStyle=col;if(!r)c.fillRect(x,y,w,h);else{c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}}
+function circ(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,PI*2);c.fill()}
+function line(x,y,u,v,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function poly(pts,col){c.beginPath();for(let [x,y] of pts)c.lineTo(x,y);c.closePath();c.fillStyle=col;c.fill()}
+function font(t,x,y,size,col='#fff',weight=700,align='left',face='Arial, Apple SD Gothic Neo, sans-serif'){
+ c.font=weight+' '+size+'px '+face;c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.fillText(t,x,y)
+}
+function heavy(t,x,y,size,col,align='left'){c.save();c.translate(x,y);c.transform(1,0,-.18,1,0,0);font(t,0,0,size,col,900,align,'"Arial Black",Arial,sans-serif');c.restore()}
+function grad(x,y,X,Y,...cols){let g=c.createLinearGradient(x,y,X,Y);cols.forEach((k,i)=>g.addColorStop(i/(cols.length-1),k));return g}
+function glow(x,y,r,rgb,a=.5){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(1,'rgba('+rgb+',0)');rect(x-r,y-r,2*r,2*r,g)}
+function star(x,y,r,col='#ffe89a',n=4,rot=0){
+ let pts=[];for(let i=0;i<n*2;i++){let a=rot+i*PI/n,rr=r*(i%2?n===4?.32:.51:1);pts.push([x+sin(a)*rr,y-cos(a)*rr])}poly(pts,col)
+}
+function ring(x,y,r,col,w=2,start=0,len=PI*2){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(x,y,r,start,start+len);c.stroke()}
+const cells={
+ jump:['air',44,0,444,690,270,355],pull:['air',585,0,441,690,801,340,976,98],swing:['air',1080,0,582,690,1354,326,1329,62],fall:['air',1680,0,460,690,1903,350],
+};
+// Registered full-body cels. The drawing supplies the head bob and weight shift.
+const sprintKeys = [0,4/48,9/48,14/48,19/48,24/48,28/48,33/48,38/48,43/48,1];
+const runFrame = phase => sprintKeys.findIndex(t => t > phase % 1)-1;
+function sprint(frame,x,sole,scale){
+  const w=690,h=780;
+  c.drawImage(art.sprint,frame%5*w,Math.floor(frame/5)*h,w,h,x-345*scale,sole-738*scale,w*scale,h*scale);
+}
+function sprite(name,x,y,k,alpha=1){
+ const [src,l,t,w,h,px,py]=cells[name];c.save();c.globalAlpha=alpha;c.drawImage(art[src],l,t,w,h,x+(l-px)*k,y+(t-py)*k,w*k,h*k);c.restore()
+}
+function ribbon(x,y,u,v,tone='#70efff'){
+ c.save();c.lineCap='round';line(x,y,u,v,'#366cee66',12);line(x,y,u,v,tone,5);line(x,y,u,v,'white',2);
+ for(let j=0;j<4;j++){let f=(j/4+time*1.6)%1;star(x+(u-x)*f,y+(v-y)*f,6,'white')}c.restore();
+}
+function gate(x,y,ready,on){
+ const col=on?'#ffdc68':ready?'#68fff3':'#ffe279',r=30+sin(time*5)*2;
+ glow(x,y,ready?98:67,ready?'44,245,254':'255,181,66',.58);
+ for(let j=0;j<3;j++)ring(x,y,r+7,col,3,time*1.7+2*PI*j/3,1.18);
+ circ(x,y,r-1,'#141841e6');ring(x,y,r,col,2);star(x,y,22,col,5,Math.sin(time*3)*.1);star(x,y,11,'white',5);
+ if(ready)for(let j=0;j<4;j++)star(x+cos(j*PI/2+time)*50,y+sin(j*PI/2+time)*50,6,'white')
+}
+
+// Rest pose in walk.json cell coordinates. Use the relaxed arm and straight
+// support leg from cell 1. Draw the off-side shoe on the same ground line.
+// Cache the pose at sheet resolution so it has no clock or walk-phase dependency.
+let standingCell;
+function drawStanding(scale=1){
+ const [w,h]=walkInfo.cell,[px,py]=walkInfo.pivot;
+ if(!standingCell){
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const g=canvas.getContext('2d');
+  const cell=()=>g.drawImage(art.walk,w,0,w,h,0,0,w,h);
+  // Far leg in shadow, with the toe visible in front of the near foot.
+  g.save();g.beginPath();g.moveTo(149,224);g.lineTo(181,220);
+  g.bezierCurveTo(186,248,191,309,191,382);
+  g.quadraticCurveTo(179,386,156,382);g.closePath();
+  const tone=g.createLinearGradient(164,230,191,230);
+  tone.addColorStop(0,'#40354d');tone.addColorStop(1,'#51455f');
+  g.fillStyle=tone;g.fill();g.lineWidth=2;g.strokeStyle='#2b2236';g.stroke();
+  g.beginPath();g.rect(160,378,58,29);g.clip();g.translate(19,0);
+  g.filter='brightness(86%)';cell();g.restore();
+  // Mask only the trailing, lifted leg. Keep the original waist, seam,
+  // hair, keyring and both hands. No change to the moving sheet.
+  g.save();g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w,220);
+  g.lineTo(182,220);g.bezierCurveTo(180,257,174,291,172,323);
+  g.lineTo(173,381);g.lineTo(197,390);g.lineTo(197,h);
+  g.lineTo(137,h);g.lineTo(137,385);g.lineTo(134,382);
+  g.quadraticCurveTo(133,329,139,296);g.lineTo(130,265);
+  g.lineTo(0,265);g.closePath();g.clip();cell();g.restore();
+  g.lineWidth=1.8;g.lineCap='round';g.strokeStyle='#2b2236';
+  g.beginPath();g.moveTo(139,296);g.quadraticCurveTo(133,329,134,382);g.stroke();
+  standingCell=canvas
+ }
+ c.drawImage(standingCell,-px*scale,-py*scale,w*scale,h*scale)
+}
+
+function cel(img,i,x,y,scale){
+ let u=627*(i%2),v=i>=2?627:0;c.drawImage(art[img],u,v,627,627,-(x-u)*scale,-(y-v)*scale,627*scale,627*scale)
+}
+function walk(dist){
+ const [w,h]=walkInfo.cell,[px,py]=walkInfo.pivot,s=.49,offsets=walkInfo.playback.rootX;
+ const n=walkInfo.playback.loop.length;
+ const i=walkInfo.playback.loop[Math.floor((dist/s)%offsets.at(-1)*n/offsets.at(-1))];
+ c.drawImage(art.walk,i%7*w,Math.floor(i/7)*h,w,h,-px*s,-py*s,w*s,h*s)
+}
+
+function badge(x,y,t,color,w){rect(x-w/2,y-18,w,36,'#0a0f32ea',18);font(t,x,y+1,18,color,800,'center')}
+function drawStick(a=keys.stick){
+ const [cx,cy]=thumbGrid.left;
+ c.save();c.translate(cx,cy);c.lineCap='round';c.lineJoin='round';
+ circ(0,0,120,'#080e2a54');ring(0,0,120,'#d2dcff90',2.4);
+ ring(0,0,79,'#b1caff44',1.7);
+ for(let i=0;i<8;i++){
+  c.save();c.rotate(i*PI/4);
+  if(i%2===0){
+   const lit=a&&a.x*sin(i*PI/4)-a.y*cos(i*PI/4)>.68;
+   c.strokeStyle=lit?'#92fff4':'#f1f5ffe6';c.lineWidth=lit?5:3.5;
+   c.beginPath();c.moveTo(-11,-92);c.lineTo(0,-103);c.lineTo(11,-92);c.stroke()
+  }else circ(0,-99,2.5,'#cfddff9e');
+  c.restore()
+ }
+ if(a){
+  const angle=Math.atan2(a.y,a.x);
+  ring(0,0,120,a.running?'#ffe28a':'#80fff1',5,angle-.36,.72);
+  line(0,0,a.x*67*a.travel,a.y*67*a.travel,'#71ffeb50',20)
+ }
+ const x=a?a.x*66*a.travel:0,y=a?a.y*66*a.travel:0;
+ circ(x,y,47,'#0c103eb0');
+ circ(x,y,43,grad(x,y-44,x,y+44,a?'#438594e6':'#546494d4','#1a2241dc'));
+ ring(x,y,43,a?.running?'#ffe28a':a?'#9affef':'#d1ddfff0',3);
+ if(a?.running){
+  c.translate(x,y);c.scale(Math.sign(a.x),1);c.strokeStyle='#ffe28a';c.lineWidth=5;
+  for(const dx of [-13,3]){c.beginPath();c.moveTo(dx,-12);c.lineTo(dx+11,0);c.lineTo(dx,12);c.stroke()}
+  c.restore();return
+ }
+ circ(x,y,8,a?'#96ffec':'#c5d3ff');c.restore()
+}
+// Every act supplies its own state; geometry and captions have a single renderer.
+function drawPadKey(id,label,pressed=false,latched=false){
+  const [cx,cy]=thumbGrid[id];
+  pressed=pressed||latched;
+  const color={hook:'#76f4e6',hit:'#ffe48b',jump:'#e6dbff',dash:'#99e3ff'}[id];
+  c.save();c.translate(cx,cy);c.lineJoin='round';
+  const fill=pressed?['#336276ee','#172f51ed']:
+   ({jump:['#403267b8','#1c1741bd'],dash:['#173c62bd','#101e44b8'],
+     hook:['#154751cf','#102343d9'],hit:['#533c43bf','#241c39c9']})[id];
+  c.beginPath();c.moveTo(0,-padR);c.lineTo(padR,0);c.lineTo(0,padR);c.lineTo(-padR,0);c.closePath();
+  c.fillStyle=grad(0,-padR,0,padR,...fill);c.fill();
+  c.lineWidth=pressed?4:2;c.strokeStyle=color+(pressed?'ff':'b8');c.stroke();
+  c.shadowColor='#080f27';c.shadowBlur=5;c.shadowOffsetY=2;
+  if(id==='jump'||id==='dash')font(label,0,id==='dash'?-5:0,24,color,900,'center');
+  else{
+   const caption=latched?'놓기':id==='hook'?label.replace('포착','포획'):label;
+   const parts=caption.match(/^(.+?) (\d+\/\d+)$/);
+   const title=parts?parts[1]:caption;
+   font(title,0,parts?-11:0,title.length>4?21:26,color,900,'center');
+   if(parts)font(parts[2],0,18,18,'#fff',800,'center')
+  }
+  c.restore();
+}
+
+function drawDashStock(stock,cd){
+ const w=(thumbPad?76:154)/maxDash(),barY=thumbPad?thumbGrid.dash[1]+18:692;
+ for(let j=0;j<maxDash();j++){
+  const x=(thumbPad?thumbGrid.dash[0]-36:265)+j*w;rect(x,barY,w-4,4,'#464d7d',2);
+  const f=j<stock?1:j===stock?1-cd/dashTicksToRefill():0;
+  if(f)rect(x,barY,(w-4)*f,4,mint,2)
+ }
+}
+// 3-1 trial only. Removed 2-2 pinball purchases never consume SP in this local save.
+const personalSkills = [
+ {id:'woniWave',title:'원이 · 파도차기',color:'#72f4f4'},
+ {id:'minamiFlash',title:'미나미 · 갸루 플래시',color:'#fface1'}
+].map(v=>({...v,book:3,key:inputLabel('C','개인기'),prices:[3,3,3,3,3],
+ value:n=>n+'/5   +'+(n*10)+'%',desc:[v.title+'   ·   보스 피해 +10%씩   ·   최대 +50%']}));
+const personalDamage=who=>Math.round(attackValue(98)*(10+levels[personalSkills[who].id])/10);
+const displayOrder=[7,0,1,2,3,4,5,6,8,9,10];
+
+const lessons=[
+ {id:'chain',title:inputLabel('최대 연속 Z','최대 연속 포획'),key:inputLabel('Z','포획'),color:'#79f4e1',prices:[2,3,4],value:l=>2+l+'회',desc:['착지하기 전까지 적을 연속으로 잡아요.','한 번 맞힌 적은 착지 후 다시 잡아요.','이동용 별 연결은 횟수를 쓰지 않아요.']},
+ {id:'dash',title:'연속 대시',key:'SHIFT',color:'#94ceff',prices:[3,4],value:l=>1+l+'회',desc:['대시가 끝날 때 다시 누르면 이어서 질주해요.','대시 쿨타임마다 한 칸씩 충전돼요.','적을 처치하면 전부 충전돼요.']},
+ {id:'jump',title:'더블 점프',key:'SPACE',color:'#c7acff',prices:[3],value:l=>l?'습득':'잠김',desc:['적을 처치하지 않아도 공중에서 한 번 더','뛸 수 있어요. 착지하거나 적을 처치하면','공중 점프가 다시 충전돼요.']},
+ {id:'power',title:'기본 공격력',key:'ATK',color:'#ffad88',prices:[2,3,4],value:l=>String(13+3*l),desc:['기본 공격과 공중 킥, 반동 킥의 피해가','단계마다 3씩 늘어요. 보스에게 쓰는','별궤도 킥도 함께 강해져요.']},
+ {id:'speed',title:'이동 속도',key:'SPD',color:'#ffe095',prices:[2,3,4],value:l=>100+5*l+'%',desc:['걷기와 달리기가 단계마다 5%씩 빨라져요.','대시 거리와 별 연결 속도는 그대로라','발판을 건널 때도 같은 감각을 유지해요.']},
+ {id:'hp',title:'최대 체력',key:'HP',color:'#ff99b7',prices:[2,3,4],value:l=>String(6+l),desc:['최대 체력이 한 칸 늘어요.','구매한 순간에도 체력 한 칸을 채워요.','부활하면 새 최대치까지 회복해요.']},
+ {id:'cool',title:'대시 쿨타임',key:'SHIFT',color:'#85ddff',prices:[2,3,4],value:l=>(.65-.1*l).toFixed(2)+'초',desc:['대시 한 칸의 충전 시간을 단계마다','0.1초씩 줄여요. 최대 강화 시 0.35초에','한 칸씩 충전돼요.']}, 
+ {id:'volley',title:'별빛 연타',key:inputLabel('X / Z + X','잽 / 포획 후 공격'),book:1,color:'#ffbc82',prices:[3,3,3],value:l=>[1,3,4,5][l]+'타',desc:[inputLabel('X 연타  ·  1타 → 3타 → 4타 → 5타','연속 공격  ·  1타 → 3타 → 4타 → 5타'),inputLabel('Z를 놓고 X 연타  ·  반동 후 공중 공격','놓고 연타  ·  반동 후 공중 공격'),inputLabel('Z를 잡고 X 연타  ·  한 적을 집중 공격','포획 후 연타  ·  한 적을 집중 공격')]},
+ {id:'reach',title:inputLabel('Z 사거리 증가','포획 사거리 증가'),key:inputLabel('Z','포획'),color:'#8df6ff',prices:[2,3],value:l=>100+15*l+'%',desc:['적과 이동용 별을 더 멀리서 잡아요.','강화할 때마다 사거리가 15%씩 늘어요.','연속 횟수와 보스전 별은 그대로예요.']},
+ ...personalSkills
+];
+const reachFactor=()=>1+.15*(levels.reach||0);
+const dashTicksToRefill=()=>MOVE.cooldown-12*levels.cool;
+const blankLevels=()=>Object.fromEntries(lessons.map(v=>[v.id,0]));
+let levels=blankLevels(),drill=false;
+const bits=n=>n.toString(2).split('1').length-1;
+// Only Act 2 has two chapters. Global clear numbers 1–5 remain unchanged.
+const bookSize=book=>book===2?2:3;
+const firstChapter=book=>1+(book-1)*3-(book>2?1:0);
+function bookForChapter(n){let b=1;while(n>=firstChapter(b+1))b++;return b}
+const localChapter=n=>n-firstChapter(bookForChapter(n))+1;
+const canLearn=v=>!!v&&(v.book||1)<=bookForChapter(chapterRun?.n||Math.min(releasedChapters,completedChapters+1));
+const START_SP=3, SP_PER_CHAPTER=3, releasedChapters=9;
+let completedChapters=0,priorSpend=0,firstClear=false;
+const earnedSP=()=>START_SP+completedChapters*SP_PER_CHAPTER;
+function rewardChapter(n){
+ if(chapterRun||drill||!Number.isInteger(n)||n!==completedChapters+1||n>releasedChapters)return false;
+ completedChapters=n;writeSave();return true
+}
+function clearProgression(){completedChapters=priorSpend=0;firstClear=false;levels=blankLevels()}
+let reserve=host.reserve;const spentSP=ls=>reserve+lessons.reduce((sum,v)=>sum+v.prices.slice(0,ls[v.id]).reduce((a,b)=>a+b,0),0);
+const balance=()=>Math.max(0,earnedSP()-Math.max(0,spentSP(levels)-priorSpend));
+function loadLevels(raw,record=null){
+ const ls=blankLevels();
+ for(const v of lessons)if(Number.isInteger(raw?.[v.id]))ls[v.id]=clamp(raw[v.id],0,v.prices.length);
+ // Keep valid purchases from the old 16 SP file. No unspent kill or shard bonuses carry over.
+ const cost=spentSP(ls),oldLimit=bits(cleared)+bits(found);
+ const eligible=record===undefined||record===null;
+ const offset=eligible&&!ls.volley?Math.max(0,cost-START_SP):record?.priorSpend;
+ priorSpend=Number.isInteger(offset)&&offset>=0&&offset<=Math.min(oldLimit,Math.max(0,cost-START_SP))?offset:0;
+ levels=cost<=earnedSP()+priorSpend?ls:blankLevels();
+ if(cost>earnedSP()+priorSpend)priorSpend=0
+}
+const maxHealth=()=>6+levels.hp, maxDash=()=>1+levels.dash, maxChain=()=>2+levels.chain;
+const speedFactor=()=>1+levels.speed*.05, attackValue=base=>base+levels.power*3;
+
+const pink='#fe92ca',gold='#ffe093',mint='#8bfff2',ink='#100f2b',floor=590;
+const clamp=x=>Math.max(0,Math.min(1,x)),lin=(t,a,b)=>clamp((t-a)/(b-a)),sm=x=>x*x*(3-2*x),s=(t,a,b)=>sm(lin(t,a,b)),mix=(a,b,f)=>a+(b-a)*f;
+let T=0,C;
+const txt=(str,x,y,sz,clr='white',align='left')=>font(str,x,y,sz,clr,800,align,'"Apple SD Gothic Neo","Arial",sans-serif');
+function halo(x,y,r,rgb,a){c.save();c.globalCompositeOperation='lighter';glow(x,y,r,rgb,a);c.restore()}
+function light(x,y,u,v,col,w=4){c.save();c.shadowColor=col;c.shadowBlur=14;line(x,y,u,v,col,w);c.shadowBlur=0;line(x,y,u,v,'#fffcf8',w*.4);c.restore()}
+function fx(name,x,y,dt,scale=1,speed=1){
+ const m=meta[name],n=Math.floor(dt*speed*m.fps);if(n<0||n>=m.frames)return;
+ const [w,h]=m.frameSize,[px,py]=m.pivot;
+ c.save();c.globalCompositeOperation='lighter';c.drawImage(art[name],n%m.columns*w,Math.floor(n/m.columns)*h,w,h,x-px*scale,y-py*scale,w*scale,h*scale);c.restore()
+}
+function spark(x,y,dt,col,r=175,n=30){
+ if(dt<0||dt>.7)return;let p=dt/.7;
+ c.save();c.globalAlpha=1-p*p;c.globalCompositeOperation='lighter';
+ for(let i=0;i<n;i++){let a=i*2.399,rr=r*(.4+.6*sin(i*46)**2)*(1-(1-p)**3),dx=cos(a),dy=sin(a),u=x+dx*rr,v=y+dy*rr*.8+p*p*53;
+ if(i%3)line(u,v,u-dx*28*(1-p),v-dy*24*(1-p),i%2?col:'#fff7cf',1+(i%4)*(1-p));else star(u,v,(4+i%9)*(1-p),'#fff0b3',4,a+p)}
+ c.restore()
+}
+
+function target(x,y,a){
+ if(a<=0)return;c.save();c.globalAlpha*=a;halo(x,y,85,'255,189,62',.68);
+ for(let j=0;j<3;j++)ring(x,y,35+2*sin(T*7),gold,2,T*2+2*PI*j/3,1.72);
+ star(x,y,30,'#ffbe47',5,.08*sin(T*4));star(x,y,24,'#fff9c7',5,.08*sin(T*4));star(x,y,12,'#ffcf58',5);
+ for(let j=0;j<4;j++)star(x+44*cos(T*2+j*1.57),y+44*sin(T*2+j*1.57),4,'white');
+ c.restore()
+}
+const put=(a,x,y,w,h=w)=>c.drawImage(art.atlas,a%2*627,Math.floor(a/2)*627,627,627,x-w/2,y-h/2,w,h);
+const mid=(str,x,y,size,col='white')=>txt(str,x,y,size,col,'center');
+
+function burst(x,y,t){spark(x,y,t,gold,169,53);fx('crit-hit',x,y,t,1.25,1.9);fx('volley-wave',x,y,t,1.1,2);if(t>=0&&t<.09)glow(x,y,96,'255,215,159',.32*(1-t/.09))}
+function streak(x,y,X,Y,col){
+ c.save();c.globalCompositeOperation='lighter';for(let i=0;i<12;i++){const m=sin(i*13)*30,p=.08+.75*(i/12);light(mix(x,X,p),mix(y,Y,p)+m,X,Y+m*.18,i%2?col:gold,1.5+i%4)}c.restore()
+}
+
+function showStickUnderPlayer(){
+ return Math.abs(p.x-camX-thumbGrid.left[0])<178&&p.y>408
+}
+function drawBoutiqueStick(){
+ const d=Math.hypot(stickX,stickY);
+ drawStick(d?{x:stickX/d,y:stickY/d,travel:Math.min(1,d/.8),running:!!p.run}:null)
+}
+
+const propRegions={
+ cell:[131,61,178,309], cabinet:[469,10,314,394], online:[882,10,321,394],
+ reflector:[70,424,260,384], angled:[490,422,345,386], film:[887,488,334,262],
+ exit:[52,833,310,395], star:[850,894,392,275]
+};
+function prop(key,x,y,w,anchor=.5,h=0){
+ const [a,b,d,e]=propRegions[key];
+ h=h||w*e/d;
+ c.drawImage(art.props22,a,b,d,e,x-w/2,y-anchor*h,w,h)
+}
+function propStar(x,y,reflected=false){
+ c.save();c.translate(x,y);
+ if(reflected){c.globalAlpha=.37;c.scale(-1,1)}
+ else{
+  halo(0,0,67,'255,178,58',.60);
+  for(let j=0;j<3;j++)star(42*cos(T*2+j*2.094),32*sin(T*2+j*2.094),3.1+sin(T*6+j),whiteM)
+ }
+ prop('star',0,0,reflected?65:84+2.5*sin(T*6));
+ c.restore()
+}
+
+// Local 3-1 adaptation of mobile-intro/src/logic.inc. Shared movement stays in update.inc.
+const targets=()=>enemies.filter(e=>!dead(e)&&(!boss||boss.open>0||e.lever));
+const dirInput=()=>Number(!!hold.right)-Number(!!hold.left);
+function pick(only=false){
+ if(boss?.mode==='chase')return {o:boss.path[Math.min(boss.pass,1)],isStar:true};
+ const ax=stickX||dirInput(),ay=stickY||Number(!!hold.down)-Number(!!hold.up),aim=Math.hypot(ax,ay);
+ let list=[];
+ function push(o,isStar){
+  const dx=o.x-p.x,dy=o.y-(p.y-68),d=Math.hypot(dx,dy);
+  if(!isStar&&(only||p.touched.has(o)||p.touched.size>=maxChain())||isStar&&p.lastStar===o&&p.grace>0)return;
+  if(d>(isStar?(boss?755:545*reachFactor()):451*reachFactor()))return;
+  let dot=(dx*ax+dy*ay)/(d*aim||1);
+  if(aim&&dot<.08)return;if(isStar&&p.hang&&o===p.lastStar)return;
+  list.push({o,isStar,score:d+(aim?(1-dot)*135:isStar?-760:0)})
+ }
+ for(const a of stars)push(a,true);
+ for(const e of targets())if(!e.lever&&e!==boss)push(e,false);
+ if(!list.length&&thumbPad&&boss&&!p.hang){
+  // Let the running thumb stay on the stick, even just outside a post.
+  for(const o of stars){
+   let d=Math.hypot(o.x-p.x,o.y-p.y+68);
+   if(d<=755&&!(o===p.lastStar&&p.grace))list.push({o,isStar:true,score:d})
+  }
+ }
+ return list.sort((a,b)=>a.score-b.score)[0]
+}
+function unhook(kick=true){
+ if(p.grab){const e=p.grab;p.grab=null;if(kick&&!dead(e)&&!p.hit&&!p.comboT){damage(e,attackValue(14));p.vy=-207;p.hit=13;p.combo=1;p.punch=null;p.swingDir=p.dir;p.rebound=true}p.ground=false}
+ if(p.hang){p.hang=false;p.grace=51;p.vy=-72}
+}
+function hook(touch){
+ if(boss?.mode==='chase')return chaseHook(touch);
+ if(p.ride||p.dash||p.kick)return;
+ 
+ 
+ if(p.grab){unhook();return}
+
+ let goal=pick();
+ if(p.hang){
+  const neutral=!stickX&&!stickY&&!dirInput()&&!hold.up&&!hold.down;
+  if(touch&&!neutral&&!goal){note('다른 별 쪽으로 조준하세요',.6);return}
+  unhook(false);if(neutral||!goal)return
+ }
+ if(!goal){note('방향을 맞추거나 조금 더 가까이 가세요',.85);return}
+ const {o,isStar}=goal;p.dir=Math.sign(o.x-p.x)||p.dir;
+ p.ride={o,isStar,x:p.x,y:p.y,n:0,N:isStar?77:Math.ceil(clampN(dist(p,o)/2120,.075,.22)*120),touch};
+ p.ground=false;p.hit=p.grace=p.vy=0;cue('cable')
+}
+function direct(){
+ if(boss?.mode==='stuck'&&p.hang||boss?.mode==='stuck'&&p.grace){
+ const o=boss.handle;p.hang=false;p.grace=0;p.dir=Math.sign(o.x-p.x)||p.dir;p.kick={x:p.x,y:p.y,o,n:0};cue('drive');return true
+ }
+ const pool=targets().filter(e=>Math.hypot(e.x-p.x,e.y-p.y+62)<(boss?810:640)).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x));
+ let e=pool.find(e=>(e.x-p.x)*dirInput()>0)||pool[0];
+ if(!e)return false;
+ if(p.hang&&p.tagged)cue("ampBreak",.5);p.hang=false;p.grace=0;p.dir=Math.sign(e.x-p.x)||p.dir;p.kick={x:p.x,y:p.y,o:e,n:0};cue('drive');return true
+}
+// 120 Hz. Hold/release, target choice, command buffer and grace are shared with v1.
+const STAR_FLIGHT=16, frames=[0,21,27,16,23,29], contact=[0,4,8,6,8,6];
+function contactTick(){
+ let a=p.punch;
+ if(!a||frames[a.i]-p.hit!==contact[a.i])return;
+ p.punch=null;
+ 
+ if(a.e&&!dead(a.e)&&(!boss||boss.open||a.e.lever)&&Math.abs(p.x-a.e.x)<(boss?220:193)&&Math.abs(p.y-64-a.e.y)<(boss?196:154))
+  damage(a.e,attackValue([0,13,16,21,24,33][a.i]),a.i,a.dir)
+}
+function jab(){
+ if(boss?.mode==='chase')return intercept();
+ if(p.ride){p.ride.queued=true;return}
+ if(p.kick||p.dash)return;
+ if((p.grace>0||p.hang)&&direct())return;
+ if(p.hit){if(p.hit<14)p.buffer=true;return}
+ let cap=[1,3,4,5][levels.volley];p.combo=p.comboT&&p.combo<cap?p.combo+1:1;p.comboT=62;p.hit=frames[p.combo];p.buffer=false;
+ let e=p.grab||targets().filter(e=>Math.abs(e.x-p.x)<(boss?177:146)&&Math.abs(e.y-p.y+64)<(boss?165:114)).sort((a,b)=>dist(a,p)-dist(b,p))[0];
+ if(e)p.dir=Math.sign(e.x-p.x)||p.dir;
+ cue(['','jab','knee','turn','drive','finish'][p.combo]);
+ p.rebound=false;p.punch={i:p.combo,e,dir:p.dir};p.swingDir=p.dir
+}
+function damage(e,amount,beat=0,dir=p.dir){
+ if(e?.fixture){if(boss?.mode==='stuck'&&p.kick)launchBoss();return}
+ if(e?.intercept){if(boss?.mode==='chase'&&boss.pass===2&&p.kick)openBoss();return}
+ if(e===boss&&e.open&&!special){
+  if(active===1&&!p.ground)amount=Math.round(amount*1.38);
+  if(active===0&&boss.open>boss.window-88)amount=Math.round(amount*1.5);
+ }
+ if(dead(e)||e===boss&&!boss.open)return;
+ if(e===boss){
+  if(!special)charge(Math.min(amount,e.hp));
+  amount=Math.max(1,Math.round(amount*(special?.who===2 ? 1 : .89)));
+ }else if(!special)charge(Math.min(amount,e.hp));
+ e.hp=Math.max(0,e.hp-amount);e.flash=12;
+ const yHit=beat?clampN(p.y-[0,103,100,89,122,78][beat],e.y-39,e.y+38):e.y;
+ const xHit=beat?e.x-dir*Math.min(22,Math.max(0,Math.abs(e.x-p.x)-68)):e.x;
+ fxs.push({x:xHit,y:yHit,t:T,d:amount,big:amount>=21,beat,dir,prism:!!beat,life:[0,.245,.31,.48,.32,.48][beat],z:[1,.91,1.02,.90,1.02,.96][beat]});
+ pan=beat===3?7:amount>=21?6:2;
+ if(beat)cue(beat===3||beat===5?'star':'snap',beat===3?.87:.52);
+ else cue(amount>=21?'star':'jab');
+ if(!e.hp){cue(e===boss?'crash':'droneDown');p.extra=1;p.stock=maxDash();p.cd=0;
+ if(p.grab===e)unhook(false);
+ if(e===boss){winBoss();return}
+ if(!targets().length){shots=[];if(!roomReady()){note(objective(),1.5);return}note('통과!    오른쪽 출구로  →',2.4);cue('open')}
+ }
+}
+
+function motion(){
+ for(const k of ['inv','stun','fall','grace','comboT','landing'])if(p[k])p[k]--;
+ if(p.cd&&!--p.cd){p.stock=Math.min(maxDash(),p.stock+1);if(p.stock<maxDash())p.cd=dashTicksToRefill()}
+ if(p.zBuffer){
+  if(!p.dash&&!p.kick&&!p.stun){p.zBuffer=0;hook(!!p.zTouch)}else p.zBuffer--
+ }
+ if(p.hit){
+  p.hit--;contactTick();
+  if(!p.hit){p.punch=null;p.rebound=false;if(p.buffer){p.buffer=false;jab()}}
+  if(phase!=='play')return
+ }
+ if(p.ride){
+  let r=p.ride,o=r.o,f=sm(++r.n/r.N);p.x=mix(r.x,o.x-(r.isStar?0:p.dir*78),f);p.y=mix(r.y,o.y+(r.isStar?DROP:60),f)-38*sin(f*PI);
+  if(r.n===r.N){
+   p.ride=null;cue('latch');
+   if(r.isStar){p.lastStar=o;p.hangTicks=0;p.grace=51;p.hang=r.touch||hold.hook&&!r.released;p.vy=30;
+    if(r.queued)direct()
+   }else{p.grab=o;p.touched.add(o);if(r.released&&!r.touch)unhook();if(r.queued)jab()}
+  }return
+ }
+ if(p.kick){
+  let r=p.kick,f=++r.n/STAR_FLIGHT;p.x=mix(r.x,r.o.x-72*p.dir,f);p.y=mix(r.y,r.o.y+53,f);
+  if(r.n===STAR_FLIGHT){damage(r.o,attackValue(42),5);p.kick=null;p.vy=-196;p.inv=38;p.ground=false}
+  return
+ }
+ if(p.grab){p.x=p.grab.x-78*p.dir;p.y=Math.min(590,p.grab.y+62);return}
+ if(p.hang){p.hangTicks++;p.grace=51;return}
+ let d=dirInput();
+ if(p.dash){p.x+=12*p.dir;p.dash--;return}
+ if(d&&!p.stun){p.dir=d;p.x+=d*(p.run?480:216)*speedFactor()*dt}
+ const py=p.y;p.vy+=1860*dt;p.y+=p.vy*dt;
+ let dest=590;
+ for(let [x,y,w] of plats)if(!p.fall&&p.x>=x&&p.x<=x+w&&py<=y+.01&&p.vy>=0)dest=Math.min(dest,y);
+ if(p.y>=dest&&p.vy>=0){
+  if(!p.ground){p.landing=8;cue('land',.55)}
+  p.y=dest;p.vy=0;p.ground=true;p.extra=levels.jump;p.touched.clear()
+ }else p.ground=false;
+}
+
+function shoot(e,v){
+ let x=p.x-e.x,y=p.y-64-e.y,d=Math.max(1,Math.hypot(x,y));
+ let k=v/d;shots.push({x:e.x,y:e.y,dx:x*k,dy:y*k,life:315});cue(e===boss?'barrier':e.type==='cart'?'ramWarn':'shot',.52)
+}
+
+// Act 4 Geoje. Campaign state is owned by the parent.
+const dt=1/120,MOVE={cooldown:78},chapterRun=null,walkInfo=DATA.walkInfo,meta=DATA.meta,whiteM='#fff',DROP=160;
+const clampN=(v,a,b)=>Math.min(b,Math.max(a,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),dead=e=>!e||e.hp<=0;
+const actors=['원이','미나미'],places=['정류장','버스 지붕','낚시터','이모네 치킨집','회차장'],areas=[0,0,0,1,1,2,3,4,4,4];
+let phase='title',stage=0,p,hold={},stickX=0,stickY=0,lastTap=0,lastDir=0,camX=0,shots=[],enemies=[],plats=[],stars=[],fxs=[],boss,lever,special,pan=0,menu=null,shopOpen=false,timer=0,dialog=0,active=0,hp=[6,6],gauge=[100,100],tagCD=0,tagFX=0,usedMask=0,slot={cp:0},tip='',tipTime=0,shopRow=0,confirmReset=false,stamps=0,tries=0,judge=0,success=false,orderTick=0,first=false,storageOK=true,loaded=false,slow=0,step=0,pointers=new Map(),time=0;
+const WIDTH=1930,exitX=1800,center=780;
+function clear(){hold={};stickX=stickY=lastDir=lastTap=0;pointers.clear();if(p){p.run=false;p.buffer=false}}
+function change(s){phase=s;timer=0;clear();menu=null;shopOpen=false;tipTime=0}
+function note(str,n=1.6){tip=str;tipTime=n}
+function writeSave(){try{host.store({slot,levels,completedChapters,priorSpend,reserve})}catch{storageOK=false}}
+function save(){
+ slot.cp=stage;slot.active=active;slot.gauge=gauge.slice();slot.mask=usedMask;slot.health=hp.slice();writeSave()
+}
+function resumeSection(){
+ const saved={...slot};
+ setup(slot.cp,true);
+ if([0,1].includes(saved.active)&&saved.health?.length===2&&saved.health.every(x=>Number.isInteger(x)&&x>=0)&&saved.health[saved.active]>0){
+  active=saved.active;hp=saved.health.map(n=>Math.min(n,maxHealth()));
+  if(saved.gauge?.length===2&&saved.gauge.every(x=>Number.isInteger(x)&&x>=0&&x<=100))gauge=saved.gauge;
+  usedMask=[0,1,2,3].includes(saved.mask)?saved.mask:0;save()
+ }
+}
+function restore(){
+ completedChapters=8;
+ try{
+  const a=host.read();priorSpend=a.priorSpend||0;if(!a)return;
+  if(![8,9].includes(a.completedChapters)||!Number.isInteger(a.slot?.cp)||a.slot.cp<0||a.slot.cp>8)return;
+  completedChapters=a.completedChapters;slot=a.slot;
+  const migrated=blankLevels();
+  for(const l of lessons){
+   const n=a.levels?.[l.id];
+   if(Number.isInteger(n)&&n>=0&&n<=l.prices.length)migrated[l.id]=n
+  }
+  if(spentSP(migrated)<=earnedSP()+priorSpend)levels=migrated;
+ }catch{storageOK=false}
+}
+function tag(force=false){
+ if(!force&&(tagCD||!hp[1-active]||stage<2||p.stun||special))return;
+ 
+ active=1-active;tagCD=72;tagFX=44;cue('sweep');p.inv=Math.max(p.inv,28);
+ if(!force&&p.ride?.isStar)p.ride.tagged=true;
+ if(!force&&p.hang){p.tagged=true;note('교대 별 킥 준비!',.9)}
+}
+function hurt(){
+ if(p.inv||p.dash||p.ride||p.kick||special||phase!=='play')return;
+ hp[active]--;
+ if(slot.packed){slot.packed=false;hp[active]=Math.min(maxHealth(),hp[active]+2);slot.health=hp.slice();writeSave();cue('pick');note('포장한 치킨으로 회복했어요!')}cue('hurt');unhook(false);p.hit=p.comboT=0;p.buffer=false;p.inv=140;p.stun=21;p.vy=-186;p.ground=false;pan=9;
+ if(hp[active]<=0){if(hp[1-active]){tag(true);note('남은 멤버로 교대했어요')}else{cue('down');change('lost')}}
+}
+function charge(n){gauge[active]=Math.min(100,gauge[active]+Math.ceil(n*.32))}
+function cast(team=false){
+ if(![2,3,4,5,7,8].includes(stage)||phase!=='play'||menu||special||p.stun||p.ride||p.kick)return;
+ if(team?usedMask!==3||!hp.every(Boolean):gauge[active]<100)return note(team?'두 멤버가 각각 개인기를 사용하면 합동기가 열려요':'공격을 명중시켜 개인기를 충전하세요');
+ let all=targets().filter(e=>!e.lever);if(!all.length)return note(boss?'약점이 켜지면 필살기를 쓰세요':'공격할 적이 없어요');
+ if(team)usedMask=0;else{gauge[active]=0;usedMask|=1<<active}
+ unhook(false);clear();p.hit=p.dash=p.grace=0;p.punch=null;
+ special={n:0,who:team?2:active,all,dir:p.dir<0?-1:1,span:boss?1280:WIDTH,hit:new Map()};cue('shine')
+}
+// Lock the facing on input. Use one world-space crest for drawing and collision.
+const STUN_TICKS=240, RELEASE=113, CAST_END=187;
+function waveFront(u){
+ const along=-150+(u.span+460)*(u.n-RELEASE)/56;
+ return u.dir>0?along:u.span-along
+}
+function finisherDamage(who,enemy){
+ if(enemy===boss)return who===2?attackValue(205):personalDamage(who);
+ return who===2?enemy.hp:Math.round(enemy.max*2/3)
+}
+function castTick(){
+ const u=special,n=++u.n;
+ if(n===112)cue('drive');
+ if(n>=RELEASE){
+  if(n===116&&u.who!==1)cue('sweep',.74);
+  if(n===130&&u.who===2)cue('shine',.52);
+  const front=waveFront(u);
+  for(const o of u.all){
+   if(dead(o)||u.hit.has(o))continue;
+   if(u.who===1?n<144:(front-o.x)*u.dir<0)continue;
+   if(!u.hit.size)cue('finish',.82);
+   u.hit.set(o,n);
+   const amount=finisherDamage(u.who,o);
+   damage(o,amount,5,u.dir);if(!special)return;
+   if(o!==boss)o.stunned=dead(o)?0:STUN_TICKS
+  }
+ }
+ if(n>=CAST_END){special=null;p.inv=50}
+}
+function winBoss(){
+ stars=[];plats=[];boss.open=0;boss.mode="dead";
+ cue('crash');shots=[];fxs=[];special=null;unhook(false);p.ride=p.kick=null;change('break')
+}
+function hostiles(){
+ if(boss){bossTick();if(phase!=="play")return}
+ for(let e of enemies){
+  if(e.flash)e.flash--;
+  if(boss||dead(e))continue;
+  if(e.stunned>0){e.stunned--;continue}
+  const age=e.motionAge=(e.motionAge??(T-dt))+dt;
+  e.x=e.base+sin(age*1.9+e.idx)*(e.type==='eye'?64:91);if(e.type==='eye')e.y=e.baseY+32*sin(3*age+e.idx);
+  e.dir=e.x<p.x?1:-1;
+  if(Math.abs(e.x-p.x)<690&&--e.fire<=0){shoot(e,324+stage*10);e.fire=325-17*stage}
+ }
+ for(let b of shots){b.x+=b.dx*dt;b.y+=b.dy*dt;b.life--;if(b.salt&&b.y>589)b.life=0;if(Math.hypot(b.x-p.x,b.y-p.y+61)<35){hurt();b.life=0}}
+ shots=shots.filter(b=>b.life>0)
+}
+
+// Single encounter, 120 Hz. The lock, spring and intercept use separate contacts.
+function mode(m,t){boss.mode=m;boss.age=0;boss.limit=t}
+function otherPlate(x){return x===plates[0]?plates[1]:plates[0]}
+function aim(){
+ const b=boss;b.aim=clampN(p.x,130,1150);
+ b.plate=plates.find(x=>x!==b.spent&&Math.abs(x-p.x)<=99&&p.ground&&p.y===590);
+ if(b.plate)b.aim=b.plate
+}
+function volleyTickets(){
+ const b=boss,a=Math.atan2(p.y-68-b.y,p.x-b.x);
+ for(const i of (b.low?[-1,0,1]:[0])){
+  const u=a+i*.36,v=b.low?475:443;
+  shots.push({ticket:true,x:b.x,y:b.y,dx:v*cos(u),dy:v*sin(u),life:292})
+ }
+ cue('shot')
+}
+function beginRound(){
+ const b=boss;b.low=b.hp<=b.max*.5;b.round++;b.plate=null;b.open=0;b.handle=null;b.hits=0;b.pass=0;b.buffered=false;
+ b.from=b.x;b.fromY=b.y;b.side=(b.spent?otherPlate(b.spent):p.x<632?325:939)<632?1:-1;
+ mode(b.low?'feint':'track',b.low?82:233);aim()
+}
+function lockClaw(limit){
+ const b=boss;b.from=b.x;b.fromY=b.y;mode('lock',limit);cue('ramWarn')
+}
+function launchBoss(){
+ const b=boss;b.spent=b.plate;b.landing=otherPlate(b.spent);
+ b.dir=b.landing>b.spent?1:-1;b.from=b.x;b.fromY=b.y;b.end=b.landing+b.dir*91;
+ b.pass=0;b.buffered=false;b.handle=null;b.plate=null;
+ b.path=[stars[1],stars[b.dir===1?2:0]];
+ shots=[];p.grace=0;p.lastStar=null;p.dir=b.dir;p.punch=null;p.hit=p.comboT=0;p.buffer=false;
+ mode('chase',b.low?315:365);cue('crash');pan=9;tipTime=0;
+ fxs.push({x:b.spent,y:412,t:T,d:'',big:true,dir:b.dir})
+}
+function chaseHook(touch){
+ const b=boss;
+ if(p.ride||p.kick||p.dash||p.stun)return;
+ if(b.pass===2&&p.hang){unhook(false);return}
+ const n=Math.min(1,b.pass),o=b.path[n];
+ unhook(false);p.dir=b.dir;p.hit=p.grace=p.vy=0;p.ground=false;p.buffer=false;p.zBuffer=0;
+ p.ride={o,isStar:true,relay:n+1,x:p.x,y:p.y,n:0,N:n?42:46,touch};cue('cable')
+}
+function chaseContact(r){
+ const b=boss;
+ if(!b||b.mode!=='chase'||!r?.relay||p.ride)return;
+ b.pass=r.relay;fxs.push({x:r.o.x,y:r.o.y,t:T,d:'',big:false,dir:b.dir});
+ if(b.pass===1&&(r.touch||hold.hook&&!r.released))chaseHook(r.touch);
+ else if(b.pass===2&&b.buffered)intercept()
+}
+function intercept(){
+ const b=boss;
+ if(p.kick)return;
+ if(p.ride){if(p.ride.relay===2)b.buffered=true;return}
+ if(b.pass!==2||!(p.hang||p.grace))return;
+ p.hang=false;p.grace=0;p.dir=b.dir;p.hit=0;p.buffer=false;p.ground=false;
+ p.kick={x:p.x,y:p.y,o:{x:b.end,y:476,intercept:true},n:0};cue('drive')
+}
+function openBoss(){
+ const b=boss;b.open=b.window=264;b.openedAt=timer;b.x=b.end;b.y=476;mode('open',264);cue('ampBreak');pan=8;tipTime=0;
+ fxs.push({x:b.x,y:b.y,t:T,d:'BREAK',big:true,dir:b.dir})
+}
+function rushStart(n){
+ const b=boss;b.leg=n;b.warn=n===1?74:53;b.from=b.x;b.to=b.from<640?1126:154;
+ mode('rush',b.warn+(n===1?103:88));cue('ramWarn')
+}
+function bossTick(){
+ const b=boss,t=++b.age;b.clock++;
+ if(b.mode==='chase'){
+  const f=clamp(t/87),v=1-(1-f)**2;
+  b.x=mix(b.from,b.end,v);b.y=mix(b.fromY,476,f)-184*sin(PI*f);
+  if(t>87)b.y-=Math.max(0,1-(t-87)/46)*Math.abs(sin((t-87)/13))*27;
+  if(t===87){pan=6;cue('land')}
+  if(t>=12&&b.pass===0&&hold.hook&&!p.ride&&!p.kick)chaseHook(false);
+  if(t>=b.limit&&!p.kick&&!p.ride){
+   unhook(false);p.grace=0;beginRound();note('추격 시간 초과! 불이 켜진 승차판으로 이동하세요',1.25)
+  }
+  return
+ }
+ if(b.mode==='open'){
+  if(timer===b.openedAt)return;
+  if(!--b.open){p.punch=null;b.from=b.x;b.fromY=b.y;mode('recover',80)}return
+ }
+ if(b.mode==='recover'){
+  const f=clamp(t/80);b.x=mix(b.from,b.from<640?145:1135,sm(f));b.y=476-109*sin(PI*f);
+  if(t>=80){if(b.hp<=475)rushStart(1);else beginRound()}return
+ }
+ if(b.mode==='rush'){
+  const u=clamp((t-b.warn)/(b.limit-b.warn)),d=Math.sign(b.to-b.from);
+  b.y=472-(t<=b.warn?9*sin(PI*t/b.warn):0);
+  b.x=t<=b.warn?b.from-d*38*sin(PI*t/b.warn):mix(b.from,b.to,u);
+  if(t>b.warn&&Math.abs(p.x-b.x)<127&&p.y>395)hurt();
+  if(t===b.warn)cue('drive');
+  if(t>=b.limit&&phase==='play'){if(b.leg===1)rushStart(2);else beginRound()}return
+ }
+ if(b.mode==='feint'||b.mode==='track'){
+  aim();
+  const f=clamp(t/b.limit),end=b.mode==='feint'?640+b.side*358:640-b.side*73;
+  b.x=mix(b.from,end,sm(f))+b.side*(b.mode==='feint'?97:241)*sin(PI*f);
+  b.y=mix(b.fromY,387,sm(f))-92*sin(PI*f)+29*sin(f*PI*2);
+  if(t===12||b.mode==='track'&&!b.low&&t===83)volleyTickets();
+  if(b.mode==='feint'){
+   if(t===62)cue('ramWarn');
+   if(t>=82){b.from=b.x;b.fromY=b.y;mode('track',176)}return
+  }
+  if(t>=b.limit)lockClaw(b.low?91:111);return
+ }
+ if(b.mode==='lock'){
+  const u=sm(clamp(t/b.limit)),side=b.aim<640?1:-1;
+  b.x=mix(b.from,b.aim+side*151,u);b.y=mix(b.fromY,449,u)-82*sin(PI*u);
+  if(t===b.limit-13)cue('drive');
+  if(t>=b.limit){
+   b.hits++;pan=12;cue('crash');
+   const clearSpace=Math.abs(p.x-b.aim)>112||p.y<=452;
+   if(!clearSpace)hurt();
+   if(phase!=='play')return;
+   if(b.plate&&clearSpace){b.handle={x:b.aim,y:420,fixture:true};mode('stuck',b.low?196:239);tipTime=0;cue('latch')}
+   else if(b.low&&b.hits<2){aim();lockClaw(86)}
+   else{mode('miss',77);note('빛나는 승차판에서 조준이 멈춘 뒤 별로 피하세요',1.4)}
+  }return
+ }
+ if(b.mode==='stuck')b.y=449+7*sin(t*.16);
+ if((b.mode==='miss'||b.mode==='stuck')&&t>=b.limit&&!p.kick)beginRound()
+}
+
+// One chapter, five map landmarks. The checkpoint is a room, never a new reward.
+let route={},fish={},locks=[],plates=[325,939],arrival=0;
+function enterAct(){
+ slot={cp:0};stage=0;active=0;hp=[maxHealth(),maxHealth()];gauge=[100,100];usedMask=0;boss=special=null;
+ change('reel');cue('sweep')
+}
+function talk(i){dialog=i;change('talk');cue('panel')}
+function setup(i,retry=false){
+ stage=i;change('play');fxs=[];shots=[];plats=[];stars=[];enemies=[];boss=lever=special=null;tagCD=tagFX=pan=slow=step=arrival=0;camX=0;
+ if(retry){active=0;hp=[maxHealth(),maxHealth()];gauge=[100,100];usedMask=0}
+ p={x:180,y:590,dir:1,vy:0,ground:true,stock:maxDash(),cd:0,extra:levels.jump,hit:0,dash:0,combo:0,comboT:0,grace:0,inv:0,stun:0,touched:new Set(),fall:0,landing:0,run:false};
+ route={buses:[],open:false};locks=[];
+ if(i===0){talk(0);return}
+ if(i===1){slot.bag=false;note(inputLabel('가방 앞으로 이동해 X로 열어요','가방 앞에서 열기를 누르세요'),3)}
+ if(i>=2&&i<=5||i===7){
+  let count=[0,0,4,5,6,5,0,6][i];
+  for(let j=0;j<count;j++){
+   const fly=(j+i)%2===1,x=490+j*(1100/(count-1)),y=fly?(j%3===1?300:373):537,h=(fly?79:94)+5*i;
+   enemies.push({idx:j,x,y,base:x,baseY:y,hp:h,max:h,dir:-1,fire:188+36*j,flash:0,type:fly?'eye':'cart',unlocked:true})
+  }
+  if(i===3||i===4){
+   let xs=i===3?[495,1240]:[388,933,1510];
+   for(let j=0;j<xs.length;j++){
+    let x=xs[j],y=i===4&&j===1?368:403;
+    const a={x,y:y-197},w=y===368?338:284,deck=[x-w/2,y,w];stars.push(a);plats.push(deck);
+    route.buses.push({origin:x,deck,a,lit:false,offset:j*2.6});locks.push(false)
+   }
+   if(i===3)stars.splice(1,0,{x:860,y:265});
+  }else stars=[[402,287],[835,204],[1250,315],[1615,235]].map(([x,y])=>({x,y}));
+  note(objective(),2.3)
+ }
+ if(i===5&&!slot.port){slot.port=true;talk(4)}
+ if(i===6){slot.ticket=true;if(!slot.served){p.ground=false;p.y=504;p.vy=74}}
+ if(i===7)route.open=!!slot.paid;
+ if(i===8){
+  boss={view:135,x:812,y:496,hp:950,max:950,open:0,clock:0,flash:0,mode:'wait',type:'boss',round:0,dir:-1,aim:325,age:0,body:812};
+  enemies=[boss];stars=[{x:325,y:211},{x:633,y:270},{x:939,y:211}];
+  change(slot.seen?'ready':'introBoss');
+ }
+ if(i===9){p.x=360;note('통학버스 앞문으로 걸어가세요  →',3)}else if(i>0)save()
+}
+function advance(){
+ if(timer<15)return;
+ if(phase==='title'){wake();if(slot.cp)resumeSection();else enterAct();return}
+ if(phase==='reel'){setup(0,true);return}
+ if(phase==='talk'){
+  if(dialog===0)setup(1);
+  else if(dialog===3)setup(2);
+  else if(dialog===4)change('play');
+  else if(dialog===5)setup(6);
+  else if(dialog===8)change('table');
+  else if(dialog===9){slot.seen=true;save();change('ready')}
+  else if(dialog===10){slot={cp:0};first=rewardChapter(9);writeSave();change('done');cue('clear')}
+  else talk(dialog+1);
+  return
+ }
+ if(phase==='table'){
+  if(slot.served)return;
+  slot.served=true;slot.packed=hp[active]>=maxHealth();
+  if(!slot.packed)hp[active]=Math.min(maxHealth(),hp[active]+2);
+  change('play');save();cue('pick');note(slot.packed?'치킨 포장 완료!  다음에 다치면 자동 회복해요':'치킨을 먹고 체력을 회복했어요!',2.1);return
+ }
+ if(phase==='lost'){setup(stage,true);return}
+ if(phase==='done'){host.leave();return}
+}
+function chooseMember(){if(phase==='table'&&hp[1-active]>0){active=1-active;cue('tap')}}
+function readyFeet(){return p.ground&&!p.landing&&!p.dash&&!p.stun&&!p.ride&&!p.kick&&!p.grab&&!p.hang&&!special}
+function atBag(){return stage===1&&Math.abs(p.x-922)<129}
+function atGate(){return stage===7&&!route.open&&Math.abs(p.x-1610)<140&&enemies.every(dead)}
+function useProp(){
+ if(phase!=='play'||menu||!readyFeet())return false;
+ if(atBag()){slot.bag=true;change('bag');cue('pick');return true}
+ if(atGate()&&slot.ticket){route.open=slot.paid=true;slot.ticket=false;save();note('개찰구 통과!  회차장으로  →');cue('open');return true}
+ return false
+}
+function roomReady(){return locks.every(Boolean)&&(stage!==7||route.open)}
+function objective(){
+ if(stage===1)return '오른쪽의 파란 가방을 열어 보세요  →';
+ if(stage===2)return enemies.every(dead)?'오른쪽 출구로 이동하세요  →':inputLabel('방향 없이 Z로 별을 잡고 X로 별 킥! 남은 적을 물리치세요','스틱을 놓고 별 타기 → 별 킥! 남은 적을 물리치세요');
+ if(stage===3||stage===4)return !roomReady()?'별에서 놓거나 점프해 지붕에 착지하세요   '+locks.filter(Boolean).length+' / '+locks.length:enemies.some(e=>!dead(e))?'남은 적을 물리치세요':'표지판 점등 완료  →';
+ if(stage===5)return enemies.every(dead)?'오른쪽 낚싯대 앞에 내려서세요  →':'포구를 정리하고 낚싯대 앞에 내려서세요';
+ if(stage===6)return slot.served?'오른쪽 문으로 나가세요  →':'이모네 치킨집';
+ if(stage===7)return !enemies.every(dead)?'개찰구 주변의 적을 물리치세요':route.open?'회차장으로  →':'개찰기 앞에서 '+inputLabel('X로 승차권 넣기','승차권 넣기');
+ if(stage===9)return '통학버스 앞문으로  →';
+ if(!boss)return '바다 가는 버스';
+ const m=boss.mode;
+ if(m==='open')return '약점 노출!  '+(boss.open/120).toFixed(1)+'초   ·   연타와 필살기로 공격하세요';
+ if(m==='stuck')return inputLabel('별로 올라가 X로 초록 손잡이를 차세요','별 타기 → 별 킥으로 초록 손잡이를 차세요');
+ if(m==='chase'){
+  const rem='   '+(Math.max(0,boss.limit-boss.age)/120).toFixed(1)+'초';
+  if(p.kick)return '추격 킥!';
+  if(boss.pass===2&&(p.hang||p.grace))return inputLabel('지금 X로 막차장을 차세요!','지금 추격 킥을 누르세요!')+rem;
+  if(p.ride)return '별 연결  '+p.ride.relay+'/2   '+inputLabel('Z 유지  →  X로 추격 킥','다음 별에서 추격 킥')+rem;
+  return (boss.dir>0?'오른쪽으로!  ':'왼쪽으로!  ')+inputLabel('Z를 꾹 눌러 별 추격','별 추격을 한 번 누르세요')+rem
+ }
+ if(m==='rush')return '연속 돌진  '+boss.leg+'/2    '+(boss.to>boss.from?'→':'←')+'    별에 매달려 피하세요';
+ if(m==='lock'&&!boss.plate)return '승차판을 놓쳤어요! 집게를 피하세요';
+ if(m==='lock')return inputLabel('조준 고정!  방향키를 놓고 Z를 유지하세요','조준 고정!  스틱을 놓고 별 타기를 누르세요');
+ if(m==='feint')return '가짜 도장!  다음 조준을 기다리세요';
+ return (boss.spent?(boss.spent===325?'오른쪽':'왼쪽'):'금빛')+' 승차판 위에서 조준을 기다리세요';
+}
+function movingDecks(){
+ for(let [j,b] of route.buses.entries()){
+  let [x,y,w]=b.deck,stand=p.ground&&Math.abs(p.y-y)<.1&&p.x>=x&&p.x<=x+w;
+  b.a.x=b.origin+sin(timer/(stage===3?98:75)+b.offset)*(stage===3?111:91);
+  b.deck[0]=b.a.x-w/2;if(stand)p.x+=b.deck[0]-x;else if(p.hang&&p.lastStar===b.a)p.x=b.a.x
+ }
+}
+function tickDevices(){
+ for(let [i,b] of route.buses.entries()){
+  if(!locks[i]&&p.ground&&Math.abs(p.y-b.deck[1])<1&&Math.abs(p.x-b.a.x)<=b.deck[2]/2+1){
+   b.lit=locks[i]=true;cue('shine');note('표지판 점등   '+locks.filter(Boolean).length+' / '+locks.length,1)
+  }
+ }
+ if(stage===6&&!slot.served&&readyFeet()){talk(6);return}
+ if(stage===5){
+  if(p.x>=1575&&enemies.every(dead)&&readyFeet()){
+   if(++arrival>=36){change('fish');startCast()}
+  }else arrival=0
+ }
+}
+function startCast(){
+ fish={bite:134+Math.floor(Math.random()*155),span:67,state:'wait',age:0,feedback:0};cue('cable')
+}
+function pullFish(){
+ if(menu||phase!=='fish'||fish.age<35||fish.state!=='wait')return;
+ if(fish.age>=fish.bite&&fish.age<fish.bite+fish.span){fish.state='catch';cue('shine')}
+ else {fish.state='early';cue('error')}fish.feedback=0
+}
+function fishTick(){
+ fish.age++;
+ if(fish.state==='wait'&&fish.age>=fish.bite+fish.span){fish.state='late';cue('error')}
+ if(fish.age===fish.bite&&fish.state==='wait')cue('latch');
+ if(fish.state!=='wait'&&++fish.feedback>=(fish.state==='catch'?133:95)){
+  if(fish.state==='catch'){slot.ticket=true;talk(5)}else startCast()
+ }
+}
+
+function nextRoom(i){
+ const old=hold,keys=new Map(pointers),ax=stickX,ay=stickY,run=p.run;
+ setup(i);
+ if(phase==='play'&&i!==6){hold=old;pointers=keys;stickX=ax;stickY=ay;p.run=run}
+}
+function tick(){
+ if(menu)return;
+ timer++;time=T+=dt;tipTime-=dt;
+ if(phase==='reel'){if(cuts.includes(timer))cue(timer===1322?'shine':'sweep');if(timer>=1680)setup(0,true);return}
+ if(phase==='bag'){if(timer>=98){slot.bag=true;talk(1)}return}
+ if(phase==='fish'){fishTick();return}
+ if(phase==='introBoss'){if(timer>=300)talk(9);return}
+ if(phase==='ready'){if(timer>=85){change('play');beginRound()}return}
+ if(phase==='break'){if(timer>=127)setup(9);return}
+ if(phase!=='play')return;
+ if(special){for(const e of enemies)if(e.flash)e.flash--;pan*=.87;fxs=fxs.filter(f=>T-f.t<.64);castTick();return}
+ if(tagFX)tagFX--;if(tagCD)tagCD--;
+ const prev=p.x,r=p.ride;movingDecks();motion();if(phase!=='play')return;
+ chaseContact(r);if(r?.tagged&&!p.ride)p.tagged=true;
+ if(p.ground&&!p.kick||!p.hang&&!p.grace&&!p.kick&&!p.ride)p.tagged=false;
+ const fixed=[1,6,8,9].includes(stage);
+ p.x=clampN(p.x,60,fixed?1212:exitX+8);
+ step+=Math.abs(prev-p.x);camX+=((fixed?0:clampN(p.x-456,0,WIDTH-1280))-camX)*.105;
+ if(thumbPad&&boss){
+  const target=135-184*sm(clamp((p.x-329)/593));
+  boss.view+=(target-boss.view)*.065
+ }
+ tickDevices();if(phase!=='play')return;hostiles();if(phase!=='play')return;
+ fxs=fxs.filter(f=>T-f.t<.64);pan*=.87;
+ if(stage===9&&p.x>=966&&readyFeet()){talk(10);return}
+ if(stage===6&&slot.served&&p.x>=1080&&readyFeet()){nextRoom(7);return}
+ if([2,3,4,7].includes(stage)&&p.x>=exitX&&roomReady()&&enemies.every(dead))nextRoom(stage+1)
+}
+
+const data=DATA,touch=thumbPad,bg='#0b0e26';const cuts=[0,236,452,668,902,1322,1680], names=['cover','surf','flash','team',null,'station'];
+const ease=u=>1-(1-clamp(u))**3;
+function introBox(x,y,w,h,fill,r=0){c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function fade(x,y,X,Y,...a){let g=c.createLinearGradient(x,y,X,Y);a.forEach((v,i)=>g.addColorStop(i/(a.length-1),v));return g}
+function introType(s,x,y,z,color=paper,align='left',heavy=false,max=1200){
+ c.save();c.translate(x,y);if(heavy)c.transform(1,0,-.105,1,0,0);
+ c.fillStyle=color;c.font=(heavy?'1000 ':'800 ')+z+'px "Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';c.textAlign=align;c.textBaseline='middle';
+ if(heavy){c.lineWidth=z*.022;c.strokeStyle=color;c.strokeText(s,0,0,max)}
+ c.fillText(s,0,0,max);c.restore()
+}
+function magicStar(x,y,r,co){c.save();c.translate(x,y);c.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4,m=i%2?.26:1;c.lineTo(Math.cos(a)*r*m,Math.sin(a)*r*m*1.38)}c.closePath();c.fillStyle=co;c.fill();c.restore()}
+function introFull(k){c.drawImage(art[k],0,0,1280,720)}
+function bossScene(t){
+ introBox(0,0,1280,720,'#0b0e26');
+ for(let j=0;j<data.bosses.length;j++){
+ const b=data.bosses[j],x=228+j*412,co=[gold,mint,pink][j],appear=ease((t-j*26)/41);
+ const glow=c.createRadialGradient(x,307,0,x,323,342);glow.addColorStop(0,['#9c422c','#284c76','#6e3680'][j]);glow.addColorStop(1,'#0c102a');
+ c.save();c.beginPath();c.moveTo(x-160,50);c.lineTo(x+240,50);c.lineTo(x+160,670);c.lineTo(x-240,670);c.closePath();c.clip();
+ introBox(x-250,50,500,620,glow);
+ for(let i=0;i<26;i++)magicStar(x-200+(i*147)%400,145+((i*173+425-t*.15)%410),1+i%4,co+'a3');
+ c.restore();c.save();c.globalAlpha=appear;
+ let width=[371,368,389][j],height=width*art[b.art].height/art[b.art].width;
+ c.shadowColor='#07041a9e';c.shadowOffsetY=9;c.shadowBlur=14;c.drawImage(art[b.art],x-width/2,316-height/2,width,height);c.shadowColor='transparent';
+ introType('0'+(j+1)+'    /    '+b.place,x-23,545,22,co,'center');introType(b.name,x-29,601,51,cream,'center',true);c.restore()
+ }
+ introType('BOSS',640,99,39,cream,'center',true);for(let j of [-1,1]){magicStar(640+j*101,99,8,gold);introBox(j<0?365:753,98,162,2,gold+'82')}
+}
+function reel(t,film=false){
+ t=Math.min(1679,Math.max(0,t));let i=cuts.findIndex(v=>v>t)-1,u=(t-cuts[i])/(cuts[i+1]-cuts[i]),a=[gold,mint,pink,gold,gold,cream][i];
+ if(i===4)bossScene(t-cuts[i]);else{
+  introFull(names[i]);introBox(0,0,1280,720,fade(0,268,0,707,'#0d132200','#0c17340f','#080f2ada','#090c26'));
+  for(let j=0;j<25;j++)magicStar((j*433+t*.18)%1280,524+92*Math.sin(j*11+t/125),(.7+j%5)*(.8+.25*Math.sin(t/30+j)),a+'b9');
+  let x=63+45*(1-ease(u*5));
+  const minor=['안원잘부    ×    STARLINE','01    /    원이','02    /    미나미','원이    ×    미나미','','제 4 장    /    거제 야호!'];
+  const major=['거제 야호!','파도차기','갸루 플래시','거제 야호!','','01    바다 가는 버스'];
+  introType(minor[i],x,523,25,a);introType(major[i],x,604,65,paper,'left',true);
+  if(i===3){introBox(x+235,504,85,34,bg+'d9',14);introType('합동기',x+277,521,18,gold,'center')}
+ }
+ introBox(0,0,1280,51,'#0b0d24ef');introBox(0,667,1280,53,'#0b0d24f6');introType('STARLINE      /      ACT   04',52,26,18,gold);
+ introType(film?'거제 야호!':touch?'탭해서 건너뛰기   ›':'ENTER    건너뛰기   ›',1220,26,17,cream,'right');
+ for(let j=0;j<6;j++)introBox(54+j*196,691,186,4,j<i?a:'#4f5069',2);
+ introBox(54+i*196,691,186*u,4,a,2);
+ const edge=Math.min(t-cuts[i],cuts[i+1]-t);if(edge<16)introBox(0,0,1280,720,'rgba(7,8,30,'+(1-edge/16)+')');
+}
+
+// Rendering only. The 18-tick dash belongs to movement, never to attack cels.
+function drawEvade(){
+ const age=18-p.dash,u=age/18,drive=sin(PI*u);
+ const beforeBag=stage===1, low=!p.ground;
+ const k=age<4?0:age<13?1:2;
+ const key=active?'gyaru':'stride',frame=active?[1,2,5][k]:[8,9,13][k];
+ const angle=.09+.10*drive, lift=low?5:0;
+ function pose(x,alpha){
+  c.save();c.globalAlpha*=alpha;c.translate(x,-70-lift);c.rotate(angle);
+  if(beforeBag){
+   c.scale(.783,.783);sprint(0,0,91,.277)
+  }else{
+   const height=DATA.geo[key][frame][3]*(active?.436:.4);
+   pic(key,frame,active?-11:0,-3-drive*2,null,height)
+  }
+  c.restore()
+ }
+ const trail=clamp(age/5)*clamp(p.dash/5);
+ if(trail>0){
+  // Cool, trailing silhouettes stay behind the moving body. No kick flare.
+  pose(-Math.min(age*12,74),.105*trail);
+  pose(-Math.min(age*6,37),.225*trail);
+ }
+ pose(0,1)
+}
+
+// 4-1. One side profile per costume. The body keeps the original painted
+// silhouettes. Anchors in the tightly cropped source cells are ear pivots.
+// The 180-degree turn is a rear view, so it intentionally has no profile.
+const profiles={
+ stride:[[105,48],[100,47],[103,48],[101,48],[106,48],[111,48],[108,48],[119,49,.08],[121,49,.06],[152,49,.05],[170,49,.05],[143,49,.06],[139,49,.06],[126,49,.06]],
+ combat:[[109,45],[131,46,.045],[143,47,.12],[136,44,.03],[136,45,.09],null,[131,44,.06],[143,44,.09],[131,91,.09],[127,46,.065],[151,48,.10],[121,49,.01]],
+
+};
+function profileCel(key,n,w,h){
+ const box=DATA.geo[key][n],a=profiles[key][n];
+ const base='stride',cell=1,src=DATA.geo[base][cell];
+ const [ex,ey,roll=0]=a, [_,__,bw,bh]=box;
+ const k=h/bh, eye=100,earY=47;
+ const f=.408/k;
+ // Cut the original profile out before painting the shared one. Keep
+ // trailing hair, all limbs, the shirt collar and the foreground glove.
+ c.save();c.scale(k,k);
+ const body=()=>c.drawImage(art[key],...box,0,0,bw,bh);
+ if(key===base&&n===cell){body();c.restore();return}
+ c.save();c.beginPath();c.rect(-1,-1,bw+2,bh+2);
+ c.moveTo(ex-24,ey-50);c.lineTo(ex-18,ey+3);
+ c.lineTo(ex+7,ey+7);c.lineTo(ex+20,ey+16);
+ c.lineTo(ex+36,ey+24);c.lineTo(ex+48,ey+15);c.lineTo(ex+48,ey-50);c.closePath();c.clip('evenodd');body();c.restore();
+ c.save();c.translate(ex,ey);c.rotate(roll);c.scale(f,f);c.translate(-eye,-earY);
+ c.beginPath();
+c.moveTo(47,-2);c.lineTo(147,-2);c.lineTo(147,74);c.lineTo(128,74);c.lineTo(110,68);c.lineTo(103,60);c.lineTo(92,56);c.lineTo(57,60);c.lineTo(48,45)
+ c.closePath();c.clip();c.drawImage(art[base],...src,0,0,src[2],src[3]);c.restore();
+ if(key==='combat'&&n===8){c.save();c.beginPath();c.moveTo(74,0);c.lineTo(125,0);c.lineTo(119,65);c.lineTo(115,123);c.lineTo(80,123);c.closePath();c.clip();body();c.restore()}
+ c.restore()
+}
+// Keep the complete original cel, including the neck and any raised arm.
+// One continuous drawing from crown to shoulder and shoulder to sole. No
+// overlap, pasted face or erased pixels at the collar. Precompute on load.
+const characterMetrics={height:145,head:30,gyaruWidth:.835};
+function alignCostume(){
+ for(const key of ['gyaru','minami-fight','minami-swing']){
+  const im=art[key],sheet=document.createElement('canvas');
+  sheet.width=im.width;sheet.height=im.height;
+  const g=sheet.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  for(const [n,[x,y,w,h]] of DATA.geo[key].entries()){
+   const swing=key==='minami-swing',run=key==='gyaru';
+   const crown=swing?140:!run&&n===11?35:0;
+   const chin=swing?321:run?[87,87,87,87,87,87,87,87,87,83,85,95][n]:[86,86,84,81,81,81,80,87,86,83,79,106][n];
+   const scale=swing?143/h:run?.436:.454;
+   const band=Math.round(characterMetrics.head/scale);
+   const dst=crown+band;
+   if(crown)g.drawImage(im,x,y,w,crown,x,y,w,crown);
+   g.drawImage(im,x,y+crown,w,chin-crown,x,y+crown,w,band);
+   g.drawImage(im,x,y+chin,w,h-chin,x,y+dst,w,h-dst)
+  }
+  art[key]=sheet
+ }
+}
+
+// Keys correspond to the approved 13-cell walk / 10-cell sprint.
+// Each key poses the whole figure. The far side is half a gait cycle ahead.
+// Ankle X, sole rise, shoe pitch (positive toe down), in game pixels.
+const pathWalk=[[32,0,-.11],[21,0,0],[9,0,0],[-3,0,0],[-16,0,.025],[-27,0,.1],[-34,0,.27],[-33,2,.41],[-26,5,.45],[-14,6,.35],[1,6,.17],[15,5,-.07],[26,3,-.16]];
+const pathRun=[[30,0,-.08],[3,0,.01],[-30,0,.27],[-45,8,.67],[-47,21,1.03],[-39,29,1.13],[-19,32,.95],[2,31,.55],[24,25,.17],[39,13,-.1]];
+function stridePoint(keys,t){
+ const f=(t+1)%1*keys.length,i=Math.floor(f)%keys.length;
+ return keys[i].map((x,j)=>x+(keys[(i+1)%keys.length][j]-x)*(f-Math.floor(f)))
+}
+function strideKey(d,running){
+ return running?runFrame(d/384%1):walkInfo.playback.loop[Math.floor((d%216)*13/216)]
+}
+function fieldCycle(m,running,n){
+ const still=n<0,cycle=still?0:n/(running?10:13),u=cycle*2*PI;
+ const bob=still?0:running?[5,7,3,-3,-2][n%5]:1.5+1.35*Math.cos(2*u-.52);
+ const waist=(m?-67.6:-70)+bob, lean=still?0:running?.245+.025*sin(u*2):.045+.014*sin(2*u);
+ const atlas=m?'gyaru':'stride',index=m?8:1;
+ const b=DATA.geo[atlas][index],sx=m?.36406:.4,sy=m?.436:.4;
+ const source=()=>c.drawImage(art[atlas],...b,0,0,b[2],b[3]);
+ const point=(x,y,a,l)=>[x+sin(a)*l,y+Math.cos(a)*l];
+ const ink=(pts,width,color)=>{
+  c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);
+  c.strokeStyle=color;c.lineWidth=width;c.lineJoin=c.lineCap='round';c.stroke()
+ };
+ function shoe(x,y,pitch,far){
+  c.save();c.translate(x,y);c.rotate(pitch);
+  {
+   c.scale(.4,.4);c.translate(-98,-362);
+   c.beginPath();c.moveTo(74,338);c.lineTo(120,335);c.lineTo(145,344);c.lineTo(145,363);c.lineTo(73,363);c.closePath();c.clip();source()
+  }
+  c.restore()
+ }
+ function leg(far){
+  const sign=far?-1:1;
+  const [dx,up,pitch]=still?[far?9:-7,0,0]:stridePoint(running?pathRun:pathWalk,cycle+(far?.5:0));
+  const hip=[-sign*(m?4:2),waist-2],ax=dx+(m?-sign*1.7:0);
+  const base=(m?1:0)-up-(pitch>0?16:-8)*sin(pitch),ay=base-(m?9:10)*Math.cos(pitch);
+  const vx=ax-hip[0],vy=ay-hip[1],dist=Math.hypot(vx,vy);
+  const bend=still?1.2:Math.min(running?27:18,Math.sqrt(Math.max(0,Math.pow(m?31.2:33.4,2)-dist*dist/4)));
+  const knee=[hip[0]+vx*.5+vy*bend/dist,hip[1]+vy*.5-vx*bend/dist];
+  const ankle=[ax+(m?9:10)*sin(pitch),ay],chain=[hip,knee,ankle];
+  if(m){
+   // One intact boot. Its sole, heel, toe and cuff share one transform.
+   // Solve backwards from the lowest sole point, then attach the thigh.
+   const beta=still?(far?-.08:.10):Math.max(-.45,Math.min(1.45,Math.atan2(knee[0]-ax,base-knee[1])));
+   const length=still?35.4:Math.min(38,Math.max(34,Math.hypot(knee[0]-ax,base-knee[1])));
+   const dy=length/82,cs=Math.cos(beta),sn=sin(beta);
+   const sole=Math.max(...[[124,321],[128,326],[145,327],[164,326],[180,324],[189,321]].map(([x,y])=>(x-143)*sx*sn+(y-247)*dy*cs));
+   const joint=[ax+sn*length, -up-sole-2];
+   const thigh=[hip,joint];
+   ink(thigh,12.1,'#683e43');ink(thigh,10.8,far?'#e2a389':'#f8c1a5');
+   ink(thigh.map(([x,y])=>[x+1.25,y]),6.5,far?'#edaf92':'#ffd0b6');
+   c.save();c.translate(...joint);c.rotate(beta);c.scale(sx,dy);c.translate(-143,-247);
+   c.beginPath();c.moveTo(120,244);c.lineTo(173,244);c.lineTo(191,302);c.lineTo(191,333);
+   c.lineTo(118,333);c.lineTo(119,268);c.closePath();c.clip();source();c.restore()
+  }else{
+   ink(chain,18.4,'#201b29');ink(chain,16.4,far?'#302938':'#403844');
+   ink(chain.map(([x,y])=>[x+3,y]),8,far?'#38303e':'#4a424e');
+   if(!far)for(const d of [-1.9,1.1])ink(chain.map(([x,y],i)=>[x+d,y-(i===2?1:0)]),1.48,'#f4e8db');
+   for(let j=0;j<2;j++){
+    const [x,y]=chain[j],[xx,yy]=chain[j+1],length=Math.hypot(xx-x,yy-y);
+    c.save();c.translate(x,y);c.rotate(-Math.atan2(xx-x,yy-y));
+    c.scale(.397,(length+2)/66);c.translate(-102,j===0?-234:-271);
+    c.beginPath();c.rect(82,j===0?234:271,40,66);c.clip();c.globalAlpha*=far?.20:.65;source();c.restore()
+   }
+   ink([[knee[0]-6,knee[1]-1],[knee[0]-2,knee[1]+.5]],1.35,'#29233484');
+   shoe(ax,base,pitch,far)
+  }
+ }
+ function arm(far){
+  const swing=(far?1:-1)*(still?0:Math.cos(u-.23));
+  const shoulder=[(far?3:-3),-34],a=(running?-.55:-.13)+swing*(running?.88:.43);
+  const elbow=point(...shoulder,a,22),angle=a+(running?1.23:.25+.2*Math.max(0,swing));
+  const wrist=point(...elbow,angle,19.6),pts=[shoulder,elbow,wrist];
+  if(m){
+   ink(pts,10.2,'#683d46');ink(pts,8.8,far?'#dfa287':'#ffc9aa');
+   c.save();c.translate(...elbow);c.rotate(-angle-.28);c.scale(.364,.354);c.translate(-90,-116);
+   c.beginPath();c.moveTo(80,111);c.lineTo(101,118);c.lineTo(90,177);c.lineTo(60,173);c.lineTo(70,137);c.closePath();c.clip();source();c.restore()
+  }else{
+   ink(pts,13,'#201b29');ink(pts,11.6,far?'#332c39':'#443c4a');
+   if(!far)for(const e of [-1.5,1.15])ink(pts.map(([x,y])=>[x+e,y]),1.35,'#f2e9dd');
+   c.save();c.translate(...elbow);c.rotate(-angle);c.scale(.385,.37);c.translate(-91,-147);c.beginPath();c.rect(77,147,26,56);c.clip();source();c.restore();
+   ink([point(...elbow,angle,16),wrist],7.6,'#e5d7cd')
+  }
+  c.save();c.translate(...wrist);c.rotate(-angle);c.scale(sx,sy);
+  if(m){c.translate(-76,-175);c.beginPath();c.rect(61,175,28,20)}else{c.translate(-92,-206);c.beginPath();c.moveTo(82,206);c.lineTo(100,206);c.lineTo(100,223);c.lineTo(95,231);c.lineTo(84,226);c.closePath()}
+  c.clip();source();c.restore()
+ }
+ leg(true);leg(false);c.save();c.translate(0,waist);c.rotate(lean);
+ arm(true);
+ c.save();c.scale(sx,sy);c.translate(m?-117:-99,m?-179:-187);
+ c.beginPath();
+ if(m){
+  c.moveTo(0,0);c.lineTo(191,0);c.lineTo(191,91);c.lineTo(160,106);c.lineTo(151,141);c.lineTo(161,180);c.lineTo(127,189);c.lineTo(88,183);c.lineTo(102,137);c.lineTo(114,88);c.lineTo(93,103);c.lineTo(75,118);c.lineTo(53,184);c.lineTo(0,190)
+ }else{
+  c.moveTo(0,0);c.lineTo(146,0);c.lineTo(146,186);c.lineTo(76,186);c.lineTo(76,162);c.lineTo(42,170);c.lineTo(16,180);c.lineTo(0,180)
+ }
+ c.closePath();c.clip();source();c.restore();
+ if(!m){
+  ink([[-2,-32],[-7,-9]],11,'#3b3441');
+  ink([[-7,-8],[-7,-2]],10,'#3b3441');
+  ink([[-9,-3],[4,-2]],3.8,'#e6dbd2')
+ }
+ arm(false);c.restore()
+}
+
+const blue='#84eaff',cream='#fff3d4',lilac='#b8a6ff',shadow='#0a112ade',hi=['#72f4f4','#fface1'];
+function panel(x,y,w,h,f='#111734ed',stroke='#acb6f540',r=18){
+ rect(x,y,w,h,f,r);c.lineWidth=1.6;c.strokeStyle=stroke;c.stroke()
+}
+function button(x,y,w,h,str,on=false,size=22){
+ panel(x,y,w,h,on?gold:'#212b50',on?'#fff4cf':'#a1bafb54',14);
+ mid(str,x+w/2,y+h/2,size,on?ink:cream)
+}
+function full(im){c.drawImage(im,0,0,1280,720)}
+function portrait(who,n,x,y,w){
+ let im=[art['woni-talk'],art['minami-clean'],art.pd][who],a=im.width/3,h=im.height/2;
+ c.drawImage(im,Math.round(n%3*a)+3,Math.floor(n/3)*h+2,Math.floor(a)-6,h-4,x,y,w,w*h/a)
+}
+function title(){
+ full(art.a11);rect(0,0,1280,720,grad(0,246,0,720,'#080e2b00','#080d2885','#080d28ff'));
+ heavy('STARLINE',53,63,50,cream);panel(1040,36,195,41,shadow);mid('4 - 1    /    거제',1137,57,18,mint);
+ txt('ACT  04     /     원이  ×  미나미',64,478,23,gold);
+ txt('거제 야호!',60,549,68);txt('01     바다 가는 버스',65,626,25,cream);
+ button(806,512,405,75,slot.cp?'이어하기   ·   '+places[areas[slot.cp]]+'   ›':'거제행 버스 타기     ›',true,26);
+ button(806,602,194,58,'스킬 상점   '+balance()+' SP',false,18);button(1017,602,194,58,slot.cp?'처음부터':'조작법',false,18);
+ txt(storageOK?inputLabel('ENTER   시작       K   스킬 상점       Q   조작법','시작 버튼을 누르면 소리와 함께 시작해요'):'저장 공간 사용 불가  ·  이 창 안에서만 진행됩니다',65,678,16,'#c1c9ef')
+}
+function pic(key,n,x,y,w,h){
+ const box=DATA.geo[key][n];if(!w)w=h*box[2]/box[3];if(!h)h=w*box[3]/box[2];
+ if(key==='gyaru'||key==='minami-fight'||key==='minami-swing')w*=characterMetrics.gyaruWidth;
+ if(profiles[key]?.[n]){
+  c.save();c.translate(x-w/2,y-h/2);profileCel(key,n,w,h);c.restore();return
+ }
+ c.drawImage(art[key],...box,x-w/2,y-h/2,w,h)
+}
+function backdrop(){
+ let key=stage===5?'stages':stage===6?'chicken':stage>=3?'coast':'station',im=art[key];
+ let w=im.width,h=im.height,y=0;
+ if(key==='coast'){h/=2;if(stage>6)y=h}
+ if(key==='stages'){w/=2;h/=2}
+ const arena=thumbPad&&stage===8&&boss,span=arena?1436:[2,3,4,5,7].includes(stage)?1570:1280;
+ if(key==='coast'&&stage<5){c.drawImage(im,0,y,w,h,-camX*(span-1280)/650,0,span,645);rect(0,645,1280,75,'#303855')}else c.drawImage(im,0,y,w,h,arena?-80+.54*(boss.view-43):-camX*(span-1280)/650,0,span,720);
+ rect(0,0,1280,720,grad(0,0,0,720,'#14235347','#191d370b','#10153745','#0d153ac0'));
+ if(phase==='play'||phase==='ready'){
+  rect(0,590,1280,130,grad(0,590,0,704,'#0b153336','#0b153396'));rect(0,590,1280,2,'#fff4d885')
+ }
+}
+function avatar(){
+ if(p.dash)return drawEvade();
+ if(stage===1){
+  c.scale(.783,.783);if(!p.ground)sprite(p.vy<0?'jump':'fall',0,-94,.30);else if(p.run&&dirInput())sprint(runFrame((step/384)%1),0,0,.277);else if(dirInput())walk(step*146.51/216);else drawStanding(.49);return
+ }
+ const key=active?'minami-fight':'combat';
+ let n=0,y=0;
+ if(p.kick)n=p.kick.o.y-p.kick.y>100?7:10;
+ else if(p.hit){
+  let t=1-p.hit/frames[p.combo];n=[0,1,3,t<.25?4:t<.5?5:6,9,10][p.combo];y=[0,0,-24,-28,-22,-15][p.combo]*sin(t*PI)
+ }else if(p.hang||p.ride||p.grab){
+  if(active)return pic('minami-swing',0,3,-76,null,143);
+  n=8
+ }else if(!p.ground){
+  if(active)return pic('gyaru',9,0,p.vy<0?-84:-76,null,117);
+  n=p.vy<0?4:11;y=p.vy<0?-15:0
+ }else if(p.landing||p.stun)n=2;
+ else if(dirInput())return fieldCycle(active,p.run,strideKey(step,p.run));
+ else return fieldCycle(active,false,-1);
+ const h=DATA.geo[key][n][3]*(active?.454:.494);
+ pic(key,n,n===1?16:0,p.kick?-74:y-h/2,null,h)
+}
+function deviceArt(){
+ const port='port-kit',d='devices';
+ if(stage===1){glow(922,534,115,'255,212,86',.6);pic(port,0,922,530,133);badge(922,432,atBag()?inputLabel('X   열기','열기'):'원이의 가방',gold,164)}
+ for(let [i,b] of route.buses.entries()){
+  let x=b.a.x,y=b.deck[1],col=b.lit?mint:gold;
+  let height=590-y;pic(port,2,x,y+height/2,b.deck[2]+15,height);pic(d,5,x-101,y-57,null,120);
+  if(b.lit)glow(x-106,y-88,72,'42,255,194',.86);
+  badge(x-101,y-137,(b.lit?'✓ ':'' )+'0'+(i+1),col,67);
+  line(x-b.deck[2]/2,y,x+b.deck[2]/2,y,col,4)
+ }
+ if(stage===5){pic(port,3,1666,484,193);if(enemies.every(dead))badge(1665,335,'여기서 낚시!',gold,181)}
+ if(stage===6&&slot.served)badge(1091,429,'회차장으로   →',gold,181);
+ if(stage===7){pic(d,route.open?4:3,1610,496,null,191);badge(1610,350,route.open?'통과  →':atGate()?inputLabel('X   표 넣기','표 넣기'):'개찰구',route.open?mint:gold,158)}
+ if(stage===9){pic(port,8,992,430,null,321);badge(992,228,'학교 가는 버스  →',gold,232)}
+ if(slot.ticket&&stage===7)pic(d,1,camX+53,220,77)
+}
+function bossArt(){
+ const b=boss,m=b.mode,t=b.age,hot=m==='stuck',track=['feint','track','lock'].includes(m);
+ for(const x of plates){
+  let on=x===b.plate&&(track||hot),spent=x===b.spent;
+  c.save();if(spent){c.filter='grayscale(1) brightness(.55)';c.globalAlpha=.84}
+  pic(on?'devices':'port-kit',on?2:7,x,585,178,61);c.restore();
+  if(on)glow(x,570,88,'78,255,159',.64);
+  if(spent)badge(x,578,'잠금','#ffb2ad',77);
+  else if(!on&&['track','feint','wait'].includes(m)){
+   glow(x,548,89,'255,200,56',.6);
+   for(let j=-1;j<=1;j++)star(x+64*j,548+6*sin(t*.09+j),j?8:14,gold,4)
+  }
+ }
+ if(m==='rush'&&t<=b.warn){
+  const d=Math.sign(b.to-b.from);
+  rect(0,398,1280,192,grad(0,398,0,589,'#ef315000','#ec245969','#f4422e14'));
+  for(let i=-1;i<11;i++)heavy(d>0?'››':'‹‹',i*134+d*((t*5)%134),472,62,cream);
+  badge(640,370,'연속 돌진   '+b.leg+' / 2',gold,208)
+ }
+ if(m==='chase'){
+  const a=b.path[0],z=b.path[1],pts=[{x:b.spent,y:427},a,z];
+  for(let i=b.pass;i<2;i++){
+   let u=pts[i],v=pts[i+1];
+   for(let j=0;j<10;j++){
+    const f=(j/10+t*.011)%1;
+    star(mix(u.x,v.x,f),mix(u.y,v.y,f)-44*sin(f*PI),2+5*f,i===b.pass?mint:cream,4,T)
+   }
+   glow(v.x,v.y,96,'89,255,228',i===b.pass?.81:.36)
+  }
+  
+  if(b.pass===2)badge(b.landing-140*b.dir,283,inputLabel('X  추격 킥','추격 킥'),mint,148)
+ }
+ if(m!=='dead'){
+  const flying=m==='chase'&&t<87,rush=m==='rush'&&t>b.warn;
+  const dir=flying?b.dir:rush?Math.sign(b.to-b.from):p.x<b.x?-1:1;
+  c.save();c.translate(b.x,583);c.scale(1,.125);glow(0,0,155,'24,12,49',.77);c.restore();
+  if(rush||flying){
+   for(let j=0;j<15;j++){
+    let f=(t*.036+j*.319)%1,y=b.y-71+(j*47)%150,x=b.x-dir*(64+f*216);
+    line(x,y,x-dir*(36+j%4*21),y,j%3?'#ffb46aaa':'#fff4cbce',1+j%4)
+   }
+   glow(b.x-dir*95,b.y+14,128,'255,111,49',.95);
+   if(flying)fx('volley-wave',b.from,412,t/120,1.45,1.35)
+  }
+  c.save();c.translate(b.x,b.y);c.scale(-dir,1);
+  c.rotate(flying?.33*sin(t/87*PI):rush?-.12:m==='stuck'?.055*sin(t*.18):m==='track'?.075*sin(t*.044):m==='open'?.048*sin(t*.38):0);
+  if(b.flash>6)c.filter='brightness(1.65)';pic('punch',0,0,0,293);c.restore()
+ }
+ if(track||hot){
+  let x=b.aim,f=m==='lock'?clamp((t-b.limit+28)/28):hot?1:0,y=231+243*f;
+  let col=hot?mint:m==='lock'?'#ff5156':m==='feint'?lilac:gold;
+  if(!hot){rect(x-99,136,198,450,col+'30');for(let j of [-1,1])line(x+99*j,136,x+99*j,588,col,3)}
+  line(x,75,x,y-44,ink,10);line(x,75,x,y-44,col,3);
+  if(hot||m==='lock'){line(x,y-51,b.x,b.y-54,ink,9);line(x,y-51,b.x,b.y-54,gold,3)}
+  pic('devices',8,x,y,null,213);
+  const inward=x<640?1:-1;
+  badge(x+(hot?-115:114)*inward,hot?319:163,hot?inputLabel('X  별 킥','별 킥'):m==='lock'?'고정!':m==='feint'?'가짜':b.plate?'승차판 조준':'유도 중',col,138);
+  if(hot){glow(x,y-70,76,'88,255,103',.77);rect(x-65,343,130*(1-t/b.limit),6,mint,3)}
+ }
+ if(m==='open'){badge(b.landing-107*b.dir,317,'약점  '+(b.open/120).toFixed(1)+'초',gold,157);glow(b.x,b.y,116,'255,194,72',.38)}
+}
+function fighter(){
+ if(p.ride?.relay){const r=p.ride;streak(r.x,r.y-61,p.x,p.y-75,hi[active])}
+ if(p.hang||p.ride||p.grab){
+  let a=p.ride?.o||p.grab||p.lastStar;
+  light(p.x+p.dir*(active?2:11),p.y-(active?140:139),a.x,a.y,mint,3)
+ }
+ if(p.kick)streak(p.kick.x,p.kick.y-74,p.x,p.y-62,hi[active]);
+ if(p.ground){c.save();c.translate(p.x,p.y);c.scale(1,.18);glow(0,0,83,'34,4,48',.68);c.restore()}
+ c.save();c.translate(p.x,p.y);c.scale(p.dir,1);
+ if(p.inv&&timer%12<4)c.globalAlpha=.62;
+ avatar();
+ c.restore();
+ if(tagFX){let q=(44-tagFX)/120;spark(p.x,p.y-83,q,hi[active],122,24);fx('volley-rise',p.x,p.y-60,q,.84,1.1)}
+ if(p.hit){let q=(frames[p.combo]-p.hit)/120;fx(['','hit-spark','volley-rise','volley-wave','volley-rise','volley-flash'][p.combo],p.x+p.dir*64,p.y-83,q,p.combo===1?.63:.96,1.5)}
+}
+function fieldArt(){
+ backdrop();c.save();c.translate(-camX+pan*sin(timer*2),pan*cos(timer*3)*.6);
+ // Fit the active flank between the stick and action pad. Screen controls never move.
+ if(thumbPad&&boss){c.translate(boss.view,590*.15);c.scale(.85,.85)}
+ deviceArt();
+ if([2,3,4,7].includes(stage)){  const done=roomReady()&&enemies.every(dead);badge(1789,443,done?'다음 구간  →':!roomReady()?'장치 대기 중':'남은 적  '+enemies.filter(e=>!dead(e)).length,done?mint:gold,176);
+  if(done){glow(1800,540,103,'79,244,226',.67);star(1800,526,31,mint,4,T)}
+ }
+ if(boss)bossArt();
+ let goal=pick()?.o;
+ for(let a of stars){propStar(a.x,a.y);if(goal===a&&!p.hang&&!p.ride){circ(a.x,a.y,14,ink);mid(inputLabel('Z','◆'),a.x,a.y,16)}}
+ for(let e of enemies){
+  if(e.lever||e===boss||dead(e))continue;
+  c.save();c.translate(e.x,e.y);c.scale(-e.dir,1);if(e.flash>5)c.filter='brightness(1.8)';pic('devices',e.type==='eye'?7:6,0,0,121);c.restore();
+  rect(e.x-43,e.y-69,86,7,ink,3);rect(e.x-43,e.y-69,86*e.hp/e.max,7,pink,3);
+  if(e.stunned>0){
+   const a=T*5+e.idx;for(let i=0;i<3;i++){let b=a+i*2*PI/3;star(e.x+27*cos(b),e.y-92+7*sin(b),8+2*sin(b),gold,5,b)}
+   if(!special)badge(e.x+68,e.y-91,'스턴 '+(e.stunned/120).toFixed(1),gold,85)
+  }else if(goal===e)badge(e.x,e.y-94,inputLabel('Z','포획'),mint,54);
+  if(!e.stunned&&e.fire<63){line(e.x,e.y,p.x,p.y-63,'#f6346799',2);badge(e.x+53,e.y-45,'!',gold,32)}
+  if(!e.unlocked&&e.type==='cart')star(e.x-48*e.dir,e.y,13,gold)
+ }
+ for(let b of shots){if(b.ticket){glow(b.x,b.y,46,'255,81,32',.94);pic('devices',1,b.x,b.y,52);continue}if(b.pin){line(b.x,b.y,b.x,b.y-65,cream,4);line(b.x,b.y-66,b.x+7,b.y-56,gold,4);glow(b.x,b.y,32,'255,102,93',.82);continue}if(b.salt){glow(b.x,b.y,48,'175,247,255',.87);for(let j=0;j<6;j++)star(b.x+sin(T*8+j*3)*17,b.y-j*8,15-j*1.7,j%2?mint:cream,4,T+j);continue}glow(b.x,b.y,34,'255,0,80',.87);line(b.x,b.y,b.x-b.dx*.062,b.y-b.dy*.062,'#e91b619c',12);star(b.x,b.y,19,'#ff3465',5,T*5);star(b.x,b.y,10,cream,5,T*5)}
+ if(thumbPad&&!boss&&showStickUnderPlayer()&&phase==='play'){c.save();c.translate(camX,0);drawBoutiqueStick();c.restore()}
+ if(special&&special.who!==1&&special.n>=RELEASE)drawSurf(special);
+ fighter();
+ for(let f of fxs){let q=T-f.t;if(f.big)burst(f.x,f.y,q);else fx('hit-spark',f.x,f.y,q,.85,1.65);
+  if(q<.41){c.save();c.shadowBlur=6;c.shadowColor=ink;heavy(''+f.d,f.x+26*f.dir,f.y-57-111*q,31,gold,'center');c.restore()}}
+
+ c.restore();hud();
+ if(special)cutin()
+}
+function drawSurf(u){
+ const t=u.n-RELEASE,x=waveFront(u),duet=u.who===2;
+ const h=duet?600:570,w=art.wave.width*h/art.wave.height;
+ c.save();c.translate(x,614);c.scale(u.dir,1);
+ c.globalAlpha=clamp((CAST_END-u.n)/16);
+ // A single crest sweeps the whole room, including enemies outside the camera.
+ c.drawImage(art.wave,-w*.93,-h*.89,w,h);
+ c.globalCompositeOperation='lighter';
+ if(duet){
+  for(let j=0;j<5;j++){
+   c.beginPath();
+   for(let k=0;k<=145;k++){
+    const r=k/145,q=-w*r+90;
+    const y=-226+133*sin(5*r+t*.17+j*.15)+38*sin(11*r-t*.12)+j*9;
+    if(!k)c.moveTo(q,y);else c.lineTo(q,y)
+   }
+   c.lineWidth=j===2?6:2;c.strokeStyle=j%2?'#ff5abbaa':'#ffb04dc9';
+   c.shadowBlur=12;c.shadowColor='#fc347c';c.stroke()
+  }
+  c.shadowBlur=0;
+ }
+ for(let j=0;j<80;j++){
+  const age=(t+17*j)%32/32,dx=-40-470*age+(j%8)*13;
+  const y=-h*(.14+.49*(.5+.5*sin(j*92.3)))-sin(PI*age)*114;
+  if(j%4===0)star(dx,y,2+7*(1-age),duet?'#ffb172':'#c5fcff',4,t*.12+j);
+  else line(dx,y,dx-22*age,y+age*7,'#b8f8ff',1+(j%3)*.68)
+ }
+ c.restore()
+}
+function cutin(){
+ const k=special.who,n=special.n;
+ if(n<113){
+  rect(0,0,1280,720,'#0a0925ef');let im=art[['a3','a4','a2'][k]],h=1280*im.height/im.width;
+  c.save();if(k===0&&special.dir<0){c.translate(1280,0);c.scale(-1,1)}c.drawImage(im,0,(720-h)/2,1280,h);c.restore();
+  rect(0,500,1280,220,grad(0,500,0,720,'#10092300','#0d0d2bf9'));
+  txt(['원이    /    파도차기','미나미    /    갸루 플래시','원이 × 미나미    /    거제 야호!'][k],66,636,44,gold);
+  rect(0,711,1280*n/113,6,hi[k%2]);return
+ }
+ if(k===0)return;
+ c.save();c.globalCompositeOperation='lighter';
+ for(const e of special.all){
+  const age=n-(special.hit.get(e)??144);
+  if(k===2&&(!special.hit.has(e)||age>=30))continue;
+  const x=e.x-camX,f=k===2?1-age/30:clamp(1-Math.abs(age)/38);
+  c.globalAlpha=f;glow(x,e.y,168,'255,108,123',.45);
+  light(x,88,x,e.y,'#ff649a',26+7*sin(n*.2));
+  light(x-12,88,x,e.y,gold,6);
+  if(k===2)spark(x,e.y,age/65,'#ff81cb',147,24)
+ }
+ c.restore()
+}
+const actions=[['left','←'],['right','→'],['dash','Shift  대시'],['cast','C  개인기'],['jump','Space  점프'],['hook','Z  포획'],['hit','X  연타']];
+function hud(){
+ rect(0,0,1280,84,'#101433fb');rect(0,82,1280,2,'#68709c');
+ heavy('STARLINE',26,25,26,gold);txt('4-1   '+(places[areas[stage]]),24,59,18);
+ for(let i=0;i<2;i++){
+  let x=214+i*174;txt(actors[i],x,24,19,i===active?hi[i]:'#8a93b5');
+  if(i===active)star(x+55,23,9,gold,5);
+  for(let j=0;j<maxHealth();j++)rect(x+j*15,43,12,10,j<hp[i]?hi[i]:'#414764',3);
+  rect(x,61,132,5,'#414764',3);rect(x,61,132*gauge[i]/100,5,gold,3)
+ }
+ if(boss){txt('막차장',565,25,20,gold);txt(boss.hp+' / 950',872,25,18,cream,'right');rect(565,49,307,10,'#402845',5);rect(565,49,307*boss.hp/950,10,pink,5)}
+ else{let w=enemies.filter(e=>!dead(e)).length;txt((stage===1?1:areas[stage]+1)+' / 5    '+(places[areas[stage]]),562,26,21,cream);txt(w?'남은 적  '+w+'     ·     '+'거제 노선':stage===1?'오른쪽으로 이동':!roomReady()?'장치를 작동하세요':'오른쪽 출구로  →',562,58,18,mint)}
+ button(905,15,146,51,inputLabel('K  상점 ','상점 ')+balance()+' SP',false,17);button(1062,15,110,51,inputLabel('Q  지도','지도'),false,18);button(1183,15,74,51,'Ⅱ',false,20);
+ if(phase!=='play')return;
+ const ready=usedMask===3&&hp.every(Boolean);
+ let hints=tipTime>0?tip:objective()||inputLabel('별 타기  Z 유지    →    별 킥  X     ·     교대  V','별 타기 한 번으로 유지    ·    다시 누르면 놓기');
+  c.font='800 18px sans-serif';let w=Math.min(974,c.measureText(hints).width+66);
+ panel(640-w/2,92,w,41,shadow);mid(hints,640,113,18,mint);
+ if(boss?.mode==='chase'){const rem=clamp(1-boss.age/boss.limit);rect(494,143,292,6,ink,4);rect(494,143,292*rem,6,rem>.32?mint:pink,4)}
+ if(!boss&&stage>=2&&stage<=7)for(let d of [-1,1]){
+  let n=enemies.filter(e=>e.hp>0&&(d<0?e.x<camX:e.x>camX+1280)).length;if(n)badge(d<0?53:1225,172,d<0?'◀  '+n:n+'  ▶',gold,75)
+ }
+ if(thumbPad){
+  if(boss||!showStickUnderPlayer())drawBoutiqueStick();
+  const down=new Set(pointers.values());
+  let hook=boss?.mode==='chase'&&!p.hang?'별 추격':p.hang||p.grab?'놓기':pick()?.isStar?'별 타기':'포획',attack=boss?.mode==='chase'?'추격 킥':atBag()?'열기':atGate()?'표 넣기':p.hang||p.grace||p.ride?.isStar?'별 킥':p.comboT?'연타 '+p.combo+'/'+[1,3,4,5][levels.volley]:'잽';
+  drawPadKey('jump','점프',down.has('jump'));drawPadKey('dash','대시 '+p.stock,down.has('dash'));drawDashStock(p.stock,p.cd);
+  drawPadKey('hook',hook,down.has('hook'),!!(p.hang||p.grab));drawPadKey('hit',attack,down.has('hit'));
+  if(stage>=2&&stage<=8){button(31,291,147,78,tagCD?'교대 준비':'교대  '+actors[1-active],!tagCD&&!!hp[1-active],21);
+   button(1101,254,146,68,'합동 '+(ready?'준비':((usedMask&1)+((usedMask>>1)&1))+'/2'),ready,20);
+   button(31,203,147,70,'개인 '+gauge[active]+'%',gauge[active]>=100,19);
+  }
+ }else{
+  rect(0,636,1280,84,'#0b102c');
+  for(let [j,[k,v]] of actions.entries()){
+   if(k==='cast')v+=' '+gauge[active]+'%';
+   if(k==='hook')v=boss?.mode==='chase'?'Z  별 추격':'Z  '+(p.hang||p.grab?'유지':pick()?.isStar?'별 타기':'포획');
+   if(k==='hit')v=boss?.mode==='chase'?'X  추격 킥':atBag()?'X  열기':atGate()?'X  표 넣기':p.hang||p.grace?'X  별 킥':'X  '+(p.comboT?'연타 '+p.combo:'잽');
+   button(8+181*j,649,171,57,v,!!hold[k]||k==='cast'&&gauge[active]===100&&stage>=2&&stage<=8,j<2?28:20)
+  }
+  if(stage>=2&&stage<=8){
+   button(22,99,186,52,'V   '+actors[1-active]+' 교대',!tagCD&&hp[1-active]>0,19);
+   button(1066,99,193,52,'F   합동기 '+(ready?'준비':((usedMask&1)+(usedMask>>1))+'/2'),ready,18)
+  }
+ }
+}
+function talkArt(){
+ backdrop();rect(0,0,1280,720,'#13143568');let a=DATA.lines[dialog],who=['원이','미나미','PD님','막차장','치킨집 이모'].indexOf(a.speaker);
+ if(dialog===4)c.drawImage(art.locals,0,0,719,1024,102,12,384,547);
+ if(dialog===5||dialog===10)pic('port-kit',5,who?316:940,314,250);
+ if(who===4||a.scene==='치킨집 식탁'&&who===1)pic('aunt',0,330,309,466);
+ if(who===3)pic('punch',0,641,289,560);
+ else if(dialog===1)c.drawImage(art.woni,70,25,559,559);
+ else if(who!==4)portrait(who,a.pose??(a.mood==='shock'?0:2),who===1?630:63,39,571);
+ panel(57,472,1166,204,'#0b102df7','#aaa3d273',24);panel(96,445,197,56,hi[who]||gold);
+ mid(a.speaker,194,474,25,ink);a.text.split('\n').forEach((v,i)=>txt(v,106,547+i*48,31));
+ txt(inputLabel('ENTER    다음  ›','눌러서 다음  ›'),1170,634,20,gold,'right');badge(192,47,'4-1    /    '+a.scene,cream,273)
+}
+function eventArt(){
+ if(phase==='ready'){fieldArt();badge(640,150,'승차판 위로 이동하세요',gold,312);return}
+ backdrop();rect(0,0,1280,720,'#060d29a8');
+ if(phase==='bag'){
+  glow(639,321,308,'255,210,103',.67);pic('devices',0,641,415,286);pic('port-kit',1,643,246+90*(1-ease(timer/48)),237);
+  mid('거제 체육복 획득!',640,610,39,gold)
+ }else if(phase==='fish'){
+  let {state,age,bite,span}=fish,go=state==='wait'&&age>=bite,ok=state==='catch';
+  panel(179,63,922,588,'#101638c9');mid('포구 낚시',640,125,35,cream);
+  pic('port-kit',3,441,344,282);let y=go?417:352+sin(age*.11)*8;
+  line(571,221,748,y,cream,2);glow(748,y,go?156:90,go?'255,194,62':'39,218,255',.72);
+  if(ok)pic('port-kit',5,746,328,261);else pic('port-kit',4,748,y,go?141:164);
+  if(go){badge(750,246,'지금!',gold,113);rect(557,498,383*(1-(age-bite)/span),6,gold,3)}
+  const s=ok?'승차권을 문 게를 낚았어요!':state==='early'?'너무 빨라요!  한 번 더':state==='late'?'놓쳤어요!  다시 던질게요':go?inputLabel('X   당기기!','눌러서 당기기!'):inputLabel('찌가 잠기면 X를 누르세요','찌가 잠기면 화면을 누르세요');
+  button(315,528,650,75,s,go||ok,25)
+ }else if(phase==='table'){
+  panel(151,79,978,569,'#0b1431ed');mid('이모의 치킨 한 접시',640,145,36,gold);
+  pic('port-kit',6,640,311,269);
+  let pack=hp[active]>=maxHealth();
+  mid(actors[active]+'     '+hp[active]+' / '+maxHealth()+'     ·     '+(pack?'체력이 가득 차서 다음에 다치면 두 칸 회복해요':'지금 체력을 최대 두 칸 회복해요'),640,466,21,cream);
+  button(207,532,398,70,inputLabel('V    ','')+(hp[1-active]?actors[1-active]+'에게 주기':'교대 불가'),false,23);
+  button(668,532,398,70,inputLabel('ENTER    ','')+(pack?'포장하기':'먹기'),true,23)
+ }else if(phase==='introBoss'){
+  rect(0,0,1280,720,grad(0,0,1160,0,'#0a102bf8','#1415359c','#14153514'));glow(935,356,416,'255,123,64',.62);pic('punch',0,918,362,646);
+  txt('04  –  01     /     BOSS',83,191,25,mint);txt('막차장',76,287,82,gold);
+  txt('승차판 위에서 집게를 유도하세요',83,392,30);
+  txt('별로 피한 뒤 집게에 별 킥!',84,459,24,cream);txt('별 두 개를 타고 쫓아가 한 번 더 차세요.',84,504,24,cream);rect(0,710,1280*timer/300,10,gold)
+ }else{
+  burst(boss.x,boss.y,timer/120);mid('막차장 격파!',641,325,63,gold)
+ }
+}
+function guide(){
+ panel(146,59,988,606,'#111637f9','#c4b2f590',25);
+ txt('바다 가는 버스    /    조작법',205,122,34,gold);
+ let rows=[
+ [inputLabel('←  →     Shift     Space','스틱  ·  대시  ·  점프'),inputLabel('같은 방향을 두 번 누르면 달려요. 아래와 점프로 내려가요.','스틱 끝까지 밀면 달려요. 아래로 밀고 점프하면 내려가요.')],
+ [inputLabel('Z 유지   →   X','별 타기   →   별 킥'),inputLabel('방향을 잡고 별이나 적에 연결해요. X를 연타해 공격하세요.','한 번 잡으면 유지돼요. 놓기를 누르거나 별 킥으로 돌진하세요.')],
+ [inputLabel('V    교대','교대'),'별에 매달린 채 교대하면 강화 킥! 두 사람의 체력은 따로예요.'],
+ [inputLabel('C    개인기','개인기'),'일반 적 체력의 약 ⅔를 깎고 2초간 기절시켜요.'],
+ [inputLabel('F    합동기','합동기'),'둘 다 개인기를 쓴 뒤, 현재 구간의 일반 적을 한 번에 처치해요.'],
+ ['승차판',inputLabel('집게를 찬 뒤 Z 유지 → 두 번째 별에서 X로 추격 킥!','집게를 찬 뒤 별 추격 → 두 번째 별에서 추격 킥!')]];
+ rows.forEach(([a,b],i)=>{let y=198+i*57;txt(a,204,y,21,mint);txt(b,457,y,19,cream)});
+ button(421,553,438,75,inputLabel('ENTER      계속하기','계속하기'),true,25)
+}
+const paper='#fff9ed';
+function label(t,x,y,size=18,color=paper,weight=700,align='left'){
+ font(t,x,y,size,color,weight,align,'"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif')
+}
+function outline(x,y,w,h,r,col,width=1.5){c.beginPath();c.roundRect(x,y,w,h,r);c.strokeStyle=col;c.lineWidth=width;c.stroke()}
+function primary(x,y,w,t,active=true){
+ rect(x,y,w,66,active?gold:'#0d1433f2',15);
+ if(!active)outline(x,y,w,66,15,'#acd8ff80');
+ label(t,x+24,y+34,24,active?ink:paper,850);
+ for(let j=0;j<2;j++){let a=x+w-43+j*12;line(a,y+26,a+8,y+34,active?ink:gold,3);line(a+8,y+34,a,y+42,active?ink:gold,3)}
+}
+const shopOrder=lessons.map((_,i)=>i).sort((a,b)=>Number(lessons[b].id==='volley')-Number(lessons[a].id==='volley'));
+const pinTabAvailable=()=>canLearn(lessons.find(v=>v.book===3));
+const isPinLesson=i=>lessons[i]?.book===3;
+const pinTabActive=()=>pinTabAvailable()&&isPinLesson(lessonIndex);
+const shelfList=()=>shopOrder.filter(i=>isPinLesson(i)===pinTabActive());
+const tabRect=i=>({x:62+i*267,y:108,w:259,h:48});
+function chooseTab(pin){
+ if(!pinTabAvailable()||pin===pinTabActive())return;
+ selectLesson(shopOrder.find(i=>isPinLesson(i)===pin))
+}
+function shelfRect(row){
+ if(!pinTabAvailable())return {...shelf,y:shelf.y+shelf.dy*row};
+ const h=pinTabActive()?66:46;
+ return {...shelf,y:166+row*(h+4),h}
+}
+let lessonIndex=shopOrder[0],shopNote='',shopReturn='title',shopSuccess=false;
+const shelf={x:62,y:108,w:526,h:53,dy:57},checkout={x:648,y:533,w:529,h:66};
+const inside=(x,y,r)=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h;
+const startLessonButton={x:853,y:631,w:356,h:66};
+let beforeLesson=false,refundChoice=null;
+const refundButton={x:615,y:29,w:190,h:62};
+function askRefund(){
+ if(!spentSP(levels)){shopSuccess=false;shopNote='초기화할 스킬이 없어요.';return}
+ refundChoice=0;cue('menuIn')
+}
+function resolveRefund(yes){
+ if(refundChoice===null)return;
+ refundChoice=null;
+ if(!yes){cue('backPage');return}
+ const paid=earnedSP()-balance();refund();shopSuccess=true;shopNote=paid+' SP를 돌려받았어요. 다시 배분할 수 있어요.';
+ cue('buy')
+}
+function drawRefund(){
+ if(refundChoice===null)return;
+ rect(0,0,1280,720,'#04071bdc');
+ rect(286,195,708,330,'#141c3d',26);outline(286,195,708,330,26,'#92a5dc66',1.5);
+ label('스킬을 초기화할까요?',640,266,34,paper,900,'center');
+ label('사용한 '+(earnedSP()-balance())+' SP를 돌려받아 총 '+earnedSP()+' SP가 돼요.',640,328,23,gold,800,'center');
+ label('챕터 진행도와 개인기 충전량은 그대로예요.',640,368,19,'#c3ceee',700,'center');
+ primary(345,412,276,'취소',refundChoice===0);primary(659,412,276,'SP 초기화',refundChoice===1)
+}
+function closeShop(){if(typeof host!=='undefined'&&host.shop)host.leave();else popup(null)}
+function selectLesson(i){if(!lessons[i]||!canLearn(lessons[i]))return;cue('tap');lessonIndex=i;shopNote='';shopSuccess=false}
+function checkoutSkill(){
+ const v=lessons[lessonIndex],price=v.prices[levels[v.id]];
+ if(!canLearn(v)){cue('error');shopNote=v.book+'장에서 열려요.';return}
+ shopSuccess=false;
+ if(price==null){cue('error');shopNote='이미 최고 단계예요.';return}
+ if(balance()<price){cue('error');shopNote=(price-balance())+' SP가 더 필요해요.';return}
+ if(!buyLesson(lessonIndex))return;
+ cue('buy');shopSuccess=true;shopNote=v.title+'  '+v.value(levels[v.id])+'  ·  '+(chapterRun?'이번 도전에만 적용':storageOK?'구매 완료':'이번 실행에만 적용')
+}
+function shopKey(k){
+ if(refundChoice!==null){
+  if(k==='Escape'||k==='KeyK')resolveRefund(false);
+  else if(k==='ArrowRight'||k==='ArrowLeft')refundChoice=1-refundChoice;
+  else if(k==='Enter'||k==='Space')resolveRefund(refundChoice===1);
+  return
+ }
+ if(k==='KeyR')return askRefund();
+ if(['Escape','KeyK'].includes(k))return closeShop();
+ if(pinTabAvailable()&&['ArrowLeft','ArrowRight','KeyF'].includes(k))return chooseTab(!pinTabActive());
+ const visible=shelfList(),row=visible.indexOf(lessonIndex);
+ if(['ArrowDown','ArrowRight','KeyS'].includes(k))selectLesson(visible[(row+1)%visible.length]);
+ if(['ArrowUp','ArrowLeft','KeyW'].includes(k))selectLesson(visible[(row+visible.length-1)%visible.length]);
+ if(/^Digit[1-9]$/.test(k))selectLesson(Number(k.at(-1))-1);
+ if(k==='Enter'||k==='Space')checkoutSkill()
+}
+function shopTap(x,y){
+ if(refundChoice!==null){
+  if(inside(x,y,{x:345,y:412,w:276,h:66}))resolveRefund(false);
+  if(inside(x,y,{x:659,y:412,w:276,h:66}))resolveRefund(true);
+  return
+ }
+ if(inside(x,y,refundButton))return askRefund();
+ if(beforeLesson?inside(x,y,startLessonButton):x>=1073&&y<120)return closeShop();
+ if(pinTabAvailable())for(let i=0;i<2;i++)if(inside(x,y,tabRect(i)))return chooseTab(!!i);
+ for(const [row,i] of shelfList().entries())if(inside(x,y,shelfRect(row)))return selectLesson(i);
+ if(inside(x,y,checkout))checkoutSkill()
+}
+function shopGlyph(i,x,y,col){
+ c.save();c.translate(x,y);c.lineCap='round';c.lineJoin='round';
+ const stroke=(p,w=3)=>{c.beginPath();p.forEach(([u,v])=>c.lineTo(u,v));c.strokeStyle=col;c.lineWidth=w;c.stroke()};
+ if(lessons[i].id==='woniWave'){star(-7,4,13,col,5);star(9,-8,10,gold,5);stroke([[-19,-3],[-11,-12]],2)}
+ if(lessons[i].id==='minamiFlash'){star(0,0,14,col,5);for(let d of [-1,1])stroke([[d*8,-16],[d*17,-9],[d*17,5]],2.2)}
+ if(i===8){stroke([[-16,11],[7,-6]],2.5);star(11,-9,10,col);stroke([[-14,0],[-14,-11],[-3,-11]],2.4);stroke([[3,11],[14,11],[14,1]],2.4)}
+ if(i===7){star(6,-3,15,col,5,.15);stroke([[-17,0],[-9,-7]],2.5);stroke([[-14,12],[-6,4]],2.5);star(-2,13,4,paper)}
+ if(i===0){line(-10,9,11,-10,col,2.5);star(-11,10,9,col);star(10,-9,11,col);star(-11,-9,4,col)}
+ if(i===1){for(let a of [-10,2])stroke([[a-4,-12],[a+6,0],[a-4,12]],5);line(-18,0,-9,0,col,3)}
+ if(i===2){for(let a of [-12,-2])stroke([[-11,a+8],[0,a],[11,a+8]],3);stroke([[-13,14],[13,14]],3)}
+ if(i===3){poly([[-3,-16],[12,-16],[2,-3],[14,-3],[-9,18],[-3,4],[-13,4]],col)}
+ if(i===4){ring(0,4,15,col,3,Math.PI*.84,Math.PI*2.16);stroke([[0,4],[10,-6]],3);circ(0,4,3,col);stroke([[-10,12],[10,12]],2.5)}
+ if(i===6){ring(0,2,13,col,3);stroke([[-5,-16],[5,-16]],3);stroke([[0,-6],[0,2],[6,5]],3)}
+ if(i===5){c.beginPath();c.moveTo(0,15);c.bezierCurveTo(-32,-7,-10,-23,0,-11);c.bezierCurveTo(10,-23,32,-7,0,15);c.fillStyle=col;c.fill();line(-6,-2,6,-2,ink,3);line(0,-8,0,4,ink,3)}
+ c.restore()
+}
+function skillPortrait(v){
+ c.save();c.beginPath();c.roundRect(616,144,593,186,22);c.clip();
+ rect(616,144,593,186,grad(616,155,1209,325,'#262963','#423686','#9272be'));
+ for(let i=0;i<12;i++)line(868+i*40,138,747+i*40,337,'#ddd5ff19',15);
+ ring(1092,304,142,'#ebd7ff55',2);ring(1092,304,120,'#ebd7ff38',22);
+ for(const [x,y,r] of [[933,186,7],[980,225,12],[1192,195,6],[951,287,4],[1010,160,5]])star(x,y,r,'#fff6c8');
+ portrait(v.id==='woniWave'?0:v.id==='minamiFlash'?1:active,2,941,148,272);
+ label(pinTabActive()?'필살기 강화':['기술 강화','기술 강화','신규 기술','능력치 강화','능력치 강화','능력치 강화','기술 강화','신규 기술','기술 강화'][lessonIndex],650,181,19,v.color,800);
+ label(v.title,648,232,pinTabActive()?33:38,paper,900);
+ const l=levels[v.id],full=l===v.prices.length;
+ label(pinTabActive()?'+'+l*10+'%':v.value(l),650,295,31,paper,900);
+ label(full?'최고 단계':'→   '+v.value(l+1),784,295,27,v.color,850);
+ c.restore()
+}
+function drawShop(){
+ rect(0,0,1280,720,grad(0,0,1280,720,'#111637','#171d43','#0d1130'));
+ c.save();c.globalAlpha=.11;c.drawImage(art.garage,0,0,1280,720);c.restore();
+ star(85,61,22,gold);star(101,40,6,mint);label('스킬 상점',126,60,39,paper,900);
+ label('STARLINE   /   원이 × 미나미',335,63,19,'#b1b8e2',800);
+ rect(615,29,190,62,'#222b51',17);outline(615,29,190,62,17,'#a1b3e654',1);
+ label(thumbPad?'SP 초기화':'R   SP 초기화',710,60,20,spentSP(levels)?mint:'#929bb6',800,'center');
+ rect(827,29,221,62,'#302b49',19);outline(827,29,221,62,19,'#ffdf9077',1.6);
+ star(859,60,14,gold,5);label('보유',887,60,18,'#ffefc4',800);label(balance()+' SP',1023,60,26,gold,900,'right');
+ if(beforeLesson)label('1장  ·  01',1141,60,22,mint,850,'center');
+ else{rect(1073,29,136,62,'#222b51',19);label('닫기   ×',1141,59,23,paper,800,'center')}
+ const advanced=pinTabAvailable(),pin=pinTabActive();
+ if(advanced){
+  for(let j=0;j<2;j++){
+   const {x,y,w,h}=tabRect(j),active=pin===!!j;
+   rect(x,y,w,h,active?mint:'#232b50',14);
+   if(j)star(x+64,y+24,11,active?ink:gold,5);
+   label(j?'필살기':'기본 스킬',x+w/2,y+h/2+1,22,active?ink:paper,850,'center')
+  }
+ }
+ for(const [row,i] of shelfList().entries()){
+  const v=lessons[i],l=levels[v.id],price=v.prices[l],{x,y,w,h}=shelfRect(row),sel=i===lessonIndex,cy=y+h/2;
+  rect(x,y,w,h,sel?'#343660':'#101937ee',14);
+  outline(x,y,w,h,14,sel?v.color:'#ffffff1c',sel?2.6:1);
+  const size=Math.min(45,h-4);
+  rect(101-size/2,cy-size/2,size,size,v.color+'18',12);shopGlyph(i,101,cy,v.color);
+  label(v.title,145,cy-4,pin?21:22,paper,850);
+  for(let j=0;j<v.prices.length;j++)rect(146+j*34,cy+12,29,4,j<l?v.color:'#555f86',2);
+  label(pin?l+'/5':v.value(l),400,cy,20,v.color,800,'right');
+  rect(423,y+5,143,h-10,price==null?'#1f464d':'#141b39',12);
+  label(price==null?'완료':price+' SP',495,cy,20,price==null?mint:price<=balance()?gold:'#b2b9d4',850,'center')
+ }
+ if(pin){
+ c.save();c.beginPath();c.roundRect(62,317,526,295,20);c.clip();
+ c.drawImage(lessonIndex===9?art.a3:art.a4,62,317,526,295);
+ rect(62,317,526,295,grad(62,317,62,612,'#14133800','#14133800','#100e2fef'));
+ label(lessons[lessonIndex].title,88,570,26,paper,900);label('개인 필살기',553,570,19,mint,800,'right');c.restore()
+ }
+ const v=lessons[lessonIndex],l=levels[v.id],cost=v.prices[l],can=canLearn(v)&&balance()>=cost;
+ rect(616,144,593,465,'#111937',22);outline(616,144,593,465,22,'#c3bef94a',1);skillPortrait(v);
+ label(v.key+'    /    '+(l===v.prices.length?'MAX':pin?'강화 '+l+' / '+v.prices.length:v.id==='volley'?(l?'강화 '+(l-1)+' / 2':'미습득'):v.prices.length===1?'미습득':'Lv. '+(l+1)),649,364,18,v.color,900);
+ label((v.id==='cool'?'최소 ':v.prices.length===1?'':'최대 ')+v.value(v.prices.length),1174,364,18,v.color,800,'right');
+ v.desc.forEach((s,j)=>label(s,649,404+32*j,21,paper,700));
+ if(shopNote)label(shopNote,650,505,18,shopSuccess?mint:'#ffb3bc',800);
+ rect(checkout.x,checkout.y,checkout.w,checkout.h,can?gold:'#2d365c',16);
+ const title=!canLearn(v)?v.book+'장에서 해금':cost==null?'최고 단계':can?(!pin&&(v.prices.length===1||v.id==='volley'&&!l)?'기술 배우기':'강화하기')+'      '+cost+' SP':'SP 부족   ·   '+(cost-balance())+' SP 더 필요';
+ label(title,912,567,24,can?ink:cost==null?mint:'#ccd1ea',900,'center');
+ if(beforeLesson){
+  const b=startLessonButton;
+  label(spentSP(levels)?'구매한 스킬은 첫 수업부터 적용돼요.':'지금 스킬을 사거나 SP를 아껴 뒀다가 나중에 써도 돼요.',64,649,21,paper,800);
+  label('↑ ↓  선택       ENTER  구매       ESC  첫 수업 시작',64,685,17,'#b9c7ef',700);
+  primary(b.x,b.y,b.w,'첫 수업 시작');return
+ }
+ line(62,633,1209,633,'#ffffff2e',1);
+ label((chapterRun||typeof host!=='undefined'&&host.replay)?'다시 플레이 중에는 스킬 변경이 본편에 저장되지 않아요.':'시작 3 SP    ·    각 챕터를 처음 클리어하면 +3 SP',64,670,18,'#ccd5ff',700);
+ label(advanced?(thumbPad?'탭 선택   ·   스킬 선택   ·   강화하기':'← → 탭    ↑ ↓ 선택    ENTER 구매    ESC 닫기'):'↑ ↓ 선택      ENTER 구매      ESC 닫기',1207,670,17,mint,750,'right')
+}
+
+function draw(){
+ c.save();c.clearRect(0,0,1280,720);
+ if(phase==='title')title();
+ else if(phase==='talk')talkArt();
+ else if(phase==='reel')reel(timer);
+ else if(['table','fish','bag','introBoss','break','ready'].includes(phase))eventArt();
+else if(phase==='done'||phase==='lost'){
+  const won=phase==='done';full(art.a11);rect(0,0,1280,720,'#070d2ecf');
+  mid(won?'바다 가는 버스 완료':'두 사람 모두 지쳤어요',640,233,56,cream);
+  mid(won?(first?'첫 완료  +3 SP':'이미 받은 완료 보상')+'    ·    보유 '+balance()+' SP':places[areas[stage]]+'에서 다시 시작해요',640,332,26,mint);
+  mid(won?'4장   거제 야호!     /     다음 정류장   ·   종탑':'현재 구간에서 다시 시작해요',640,392,23,pink);
+  button(427,492,426,79,won?'시작 화면으로':'다시 도전',true,26)
+ }else fieldArt();
+ if(['talk','table','fish','introBoss'].includes(phase))button(1183,15,74,51,'Ⅱ',false,20);
+ if(menu){
+  rect(0,0,1280,720,'#090f29aa');
+  if(menu==='help')guide();
+  if(menu==='shop'){drawShop();drawRefund()}
+  if(menu==='pause'||menu==='reset'){
+   panel(294,177,692,370);mid(menu==='reset'?'처음부터 시작할까요?':'시작 화면으로 나갈까요?',640,273,35,cream);
+   mid(menu==='reset'?'이번 도전만 초기화하고 보상과 구매 내역은 유지해요.':'지금 구간부터 이어할 수 있어요.',640,346,21,mint);
+   button(362,411,255,71,'취소',false);button(662,411,255,71,menu==='reset'?'처음부터':'홈으로',true)
+  }
+  if(menu==='map'){
+   panel(79,99,1122,510);txt('4-1   바다 가는 버스',143,174,34,gold);
+   let ys=[347,278,233,346,278],pos=areas[stage];
+   places.forEach((v,i)=>{const x=186+i*227,y=ys[i];if(i)line(x-227,ys[i-1],x,y,i<=pos?mint:'#5c6c99',5)});
+   places.forEach((v,i)=>{const x=186+i*227,y=ys[i];circ(x,y,29,i<=pos?mint:'#435079');if(i===pos)star(x,y,19,ink,5);else mid(i<pos?'✓':'·',x,y,25,i<pos?ink:cream);mid(v,x,y+52,21,i===pos?gold:cream)});
+   mid(objective(),640,437,18,mint);
+   button(215,467,391,68,'조작법');button(673,467,391,68,'계속하기',true)
+  }
+ }
+ c.restore()
+}
+
+let ctx,bgm,track='',audio={},sounding=false;
+function wake(){
+ if(!ctx){
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();
+   for(let [k,url] of Object.entries(DATA.sounds)){
+    fetch(url).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(a=>{audio[k]=a;music()}).catch(()=>{})
+   }
+  }catch{return}
+ }
+ sounding=true;if(ctx.state==='suspended')ctx.resume().catch(()=>{});music()
+}
+function playAudio(k,gain,loop=false){
+ if(!ctx||!audio[k]||!sounding)return;
+ let a=ctx.createBufferSource(),vol=ctx.createGain();a.buffer=audio[k];a.loop=loop;vol.gain.value=gain;a.connect(vol);vol.connect(ctx.destination);a.start();return a
+}
+function cue(k,w=1){playAudio(k,.48*w)}
+function music(){
+ let name=menu==='shop'?'shop':phase==='fish'?'puzzle':stage===8&&phase!=='title'?'gate':['title','reel','done'].includes(phase)?'act04':'river';
+ if(track===name||!audio[name])return;bgm?.stop();bgm=playAudio(name,.22,true);track=name
+}
+function popup(k){clear();menu=k;shopOpen=k==='shop';if(shopOpen){lessonIndex=shopOrder[0];shopNote='';refundChoice=null;shopSuccess=false}confirmReset=false;cue('tap');music()}
+function confirmHome(){
+ let reset=menu==='reset';popup(null);
+ if(reset){slot={cp:0};writeSave();enterAct()}
+ else{host.leave()}
+}
+function buyLesson(i){
+ shopRow=i;confirmReset=false;
+ let row=lessons[i],price=row.prices[levels[row.id]];
+ if(!price||balance()<price){cue('error');return}
+ levels[row.id]++;if(row.id==='hp')hp=hp.map(v=>v?v+1:0);
+ if(row.id==='hp'&&slot.health)slot.health=slot.health.map(n=>n?Math.min(n+1,maxHealth()):0);
+ if(p&&row.id==='dash')p.stock++;
+ if(p&&row.id==='jump')p.extra=1;
+ writeSave();return true
+}
+function refund(){reserve=0;
+ priorSpend=0;
+ levels=blankLevels();hp=hp.map(n=>Math.min(maxHealth(),n));confirmReset=false;
+ if(slot.health)slot.health=slot.health.map(n=>Math.min(n,maxHealth()));
+ if(p){p.hit=p.combo=p.comboT=p.extra=0;p.punch=null;p.stock=Math.min(1,p.stock)}
+ writeSave();cue('ok')
+}
+function command(k,touch=false,stamp=performance.now()){
+ if(menu||phase!=='play'||special)return;
+ if((stage===9||stage===6&&!slot.served)&&['tag','team','cast'].includes(k))return;
+ if(stage===1&&['hit','hook'].includes(k))return note(inputLabel('파란 가방 앞에서 X를 누르세요','파란 가방 앞에서 열기를 누르세요'));
+ if(k==='tag'){tag();return}
+ if(k==='cast'||k==='team'){cast(k==='team');return}
+ if(k==='left'||k==='right'){p.run=touch?Math.abs(stickX)>.6:k===lastDir&&stamp-lastTap<275;lastDir=k;lastTap=stamp;hold[k]=true;return}
+ if(!touch)hold[k]=true;
+ if(p.stun){if(k==='hook'){p.zBuffer=25;p.zTouch=touch}return}
+ if(k==='hook'){if(p.kick||p.dash){p.zBuffer=21;p.zTouch=touch}else hook(touch)}
+ if(k==='hit'){jab(true)}
+ if(k==='jump'&&!p.ride&&!p.kick){
+  if((hold.down||stickY>.5)&&p.ground&&p.y<588){p.fall=26;p.ground=false;p.y+=5}
+  else if(p.ground||p.extra||p.grab||p.hang){if(!p.ground&&!p.grab&&!p.hang)p.extra=0;unhook(false);p.vy=-800;p.ground=false;cue('jump')}
+ }
+ if(k==='dash'&&p.stock&&!p.dash&&!p.ride&&!p.kick){unhook(false);p.dash=18;p.stock--;if(!p.cd)p.cd=dashTicksToRefill();p.dir=dirInput()||p.dir;p.hit=p.vy=0;p.buffer=false;cue('dash')}
+}
+function release(k){
+ hold[k]=false;
+ if(k==='hook'&&p&&phase==='play'&&!menu&&!special){if(p.ride)p.ride.released=true;else unhook()}
+}
+const keys={ArrowRight:'right',KeyD:'right',ArrowLeft:'left',KeyA:'left',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyV:'tag',KeyC:'cast',KeyF:'team',Space:'jump',KeyZ:'hook',KeyX:'hit',ShiftLeft:'dash',ShiftRight:'dash'};
+function press(k){
+ if(menu){
+  if(menu==='shop')return shopKey(k);
+  if(k==='Escape'||k==='KeyQ'||k==='KeyK')return popup(null);
+  if(k==='Enter'||k==='Space'){if(menu==='pause'||menu==='reset')confirmHome();else popup(null)}
+  return
+ }
+ if(k==='Escape'&&phase!=='title')return popup('pause');
+ if(phase==='title'&&k==='KeyN')return popup('reset');
+ if(k==='KeyQ'&&['play','title'].includes(phase))return popup(phase==='title'?'help':'map');
+ if(k==='KeyK'&&(phase==='title'||phase==='play'&&!special&&!p.ride&&!p.grab))return popup('shop');
+ if(phase==='table'&&k==='KeyV'){chooseMember();return}
+ if(phase==='fish'&&k==='KeyX'){pullFish();return}
+ if(phase==='play'&&k==='KeyX'&&useProp())return;
+ if(phase!=='play'){if(k==='Enter'||k==='Space')advance();return}
+ if(keys[k])command(keys[k])
+}
+addEventListener('keydown',e=>{if(!loaded||e.altKey||e.metaKey||e.ctrlKey)return;e.preventDefault();if(e.repeat)return;wake();press(e.code)});
+addEventListener('keyup',e=>{if(keys[e.code])release(keys[e.code])});
+function coords(e){let r=cv.getBoundingClientRect();return [(e.clientX-r.x)*1280/r.width,(e.clientY-r.y)*720/r.height]}
+function steer(x,y){
+ let dx=(x-164)/128,dy=(y-551)/128,d=Math.hypot(dx,dy);
+ stickX=d>.18?dx/Math.max(1,d):0;stickY=d>.18?dy/Math.max(1,d):0;
+ hold.left=stickX<-.27;hold.right=stickX>.27;p.run=Math.abs(stickX)>.6
+}
+cv.addEventListener('pointerdown',e=>{
+ if(!loaded||!e.isPrimary&&phase!=='play')return;e.preventDefault();wake();
+ let [x,y]=coords(e),inside=(a,b,w,h)=>x>=a&&x<=a+w&&y>=b&&y<=b+h;
+ if(menu){
+  if(menu==='shop')return shopTap(x,y);
+  if(menu==='pause'||menu==='reset'){if(inside(662,411,255,71))confirmHome();else popup(null);return}
+  if(menu==='map'&&inside(215,467,391,68))return popup('help');
+  return popup(null)
+ }
+ if(phase==='title'){
+  if(inside(806,602,194,58))return popup('shop');
+  if(inside(1017,602,194,58))return popup(slot.cp?'reset':'help');
+  if(inside(806,508,420,85))advance();return
+ }
+ if(phase!=='title'&&phase!=='play'&&inside(1178,12,94,70)&&!['done','lost'].includes(phase))return popup('pause');
+ if(phase==='table'){if(inside(207,532,398,70))chooseMember();else if(inside(668,532,398,70))advance();return}
+ if(phase==='fish'){pullFish();return}
+ if(phase!=='play')return advance();
+ if(y<=85){if(x>=1177)return popup('pause');if(x>=1054)return popup('map');if(x>=892)return press('KeyK');return}
+ if(special)return;
+ let k;
+ if(thumbPad){
+  if(inside(31,291,147,78))k='tag';
+  else if(inside(1101,254,146,68))k='team';
+  else if(inside(31,203,147,70))k='cast';
+  else if(Math.hypot(x-164,y-551)<154)k='stick';
+  else for(let n of ['jump','dash','hook','hit']){let [u,v]=thumbGrid[n];if(Math.abs(x-u)+Math.abs(y-v)<=padR){k=n;break}}
+ }else{
+  if(y>638)k=actions[Math.min(6,Math.floor(x/181))][0];
+  if(inside(22,99,186,52))k='tag';if(inside(1066,99,193,52))k='team'
+ }
+ if(k==='hit'&&useProp())return;if(!k)return;cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,k);if(k==='stick')steer(x,y);else command(k,true,e.timeStamp)
+});
+cv.addEventListener('pointermove',e=>{if(pointers.get(e.pointerId)==='stick')steer(...coords(e))});
+for(let name of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(name,e=>{
+ const k=pointers.get(e.pointerId);if(!k)return;pointers.delete(e.pointerId);
+ if(k==='stick'){stickX=stickY=0;hold.left=hold.right=p.run=false}else if(k!=='hook')release(k)
+});
+addEventListener('blur',()=>{clear();if(['play','fish'].includes(phase)&&!menu)popup('pause')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ctx?.suspend();else ctx?.resume()});
+cv.oncontextmenu=e=>e.preventDefault();
+let prev=0,acc=0;
+function loop(ms){
+ if(!document.hidden){
+ acc+=Math.min(.08,(ms-prev)/1000);while(acc>=dt){tick();acc-=dt}
+ draw();music()
+ }
+ prev=ms;requestAnimationFrame(loop)
+}
+async function init(){
+ restore();Object.assign(art,{});let total=Object.keys(DATA.art).length,j=0;
+ await Promise.all(Object.entries(DATA.art).map(async([name,url])=>{
+  const im=art[name]=new Image();im.src=url;await im.decode();$('statusText').textContent='거제행 버스 준비 중   '+(++j)+' / '+total
+ }));
+ alignCostume();
+ cv.style.cssText='display:block;width:100%;height:100%;outline:0;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent';
+ Object.assign(art,{a11:art.cover,a2:art.team,a3:art.surf,a4:art.flash});timer=30;wake();if(host.shop)popup('shop');else advance();draw();cv.parentElement.style.visibility='visible';$('boot').hidden=true;loaded=true;requestAnimationFrame(loop)
+}
+init().catch(e=>{$('statusText').textContent='로딩 오류   '+e;console.error(e);$('boot').onclick=()=>host.leave();$('statusText').textContent='불러오지 못했어요. 눌러서 홈으로 돌아가세요.'});
+</script></body></html>
